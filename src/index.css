@@ -1,14 +1,105 @@
 @import "tailwindcss";
 
+/*
+ * Design tokens. Components use only these semantic colours (bg-panel, text-fg,
+ * border-line, text-bad …), never raw palette colours, so both themes stay in sync.
+ *
+ *   Neutrals  canvas → panel → raised (surfaces), inset (wells), fg … fg-faint (text)
+ *   Accent    one indigo, for primary actions, selection, focus and live traffic
+ *   Status    ok / warn / bad are reserved for health, never for decoration
+ */
+@theme inline {
+  --color-canvas: var(--canvas);
+  --color-panel: var(--panel);
+  --color-raised: var(--raised);
+  --color-inset: var(--inset);
+  --color-fg: var(--fg);
+  --color-fg-muted: var(--fg-muted);
+  --color-fg-subtle: var(--fg-subtle);
+  --color-fg-faint: var(--fg-faint);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-accent: var(--accent);
+  --color-accent-solid: var(--accent-solid);
+  --color-on-accent: var(--on-accent);
+  --color-ok: var(--ok);
+  --color-warn: var(--warn);
+  --color-bad: var(--bad);
+  --color-bad-solid: var(--bad-solid);
+  --color-backdrop: var(--backdrop);
+  --color-star: var(--star);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --shadow-pop: var(--pop-shadow);
+}
+
 @theme {
-  --color-panel: #0c111d;
-  --color-canvas: #070a12;
   --font-sans: "Inter Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --font-mono: "JetBrains Mono Variable", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 }
 
+/* Graphite (dark) is the default theme. */
 :root {
   color-scheme: dark;
+  --canvas: #111113;
+  --panel: #18181b;
+  --raised: #1f1f23;
+  --inset: #121215;
+  --fg: #ececef;
+  --fg-muted: #b4b4bc;
+  --fg-subtle: #8b8b95;
+  --fg-faint: #5f5f69;
+  --line: rgb(255 255 255 / 0.08);
+  --line-strong: rgb(255 255 255 / 0.15);
+  --accent: #a5b4fc;
+  --accent-solid: #5b5fe6;
+  --on-accent: #ffffff;
+  --ok: #4ade80;
+  --warn: #fbbf24;
+  --bad: #f87171;
+  --bad-solid: #dc2626;
+  --backdrop: rgb(0 0 0 / 0.6);
+  --star: #fbbf24;
+  --chart-1: #a5b4fc;
+  --chart-2: #6366f1;
+  --chart-3: #71717a;
+  --grid: rgb(255 255 255 / 0.1);
+  --edge: #3f3f46;
+  --edge-active: #5c5c66;
+  --node-shadow: 0 10px 28px -14px rgb(0 0 0 / 0.8);
+  --pop-shadow: 0 24px 60px -20px rgb(0 0 0 / 0.75);
+}
+
+[data-theme="light"] {
+  color-scheme: light;
+  --canvas: #f4f4f5;
+  --panel: #ffffff;
+  --raised: #ffffff;
+  --inset: #f4f4f5;
+  --fg: #18181b;
+  --fg-muted: #3f3f46;
+  --fg-subtle: #6b6b75;
+  --fg-faint: #a1a1aa;
+  --line: rgb(0 0 0 / 0.09);
+  --line-strong: rgb(0 0 0 / 0.17);
+  --accent: #4f46e5;
+  --accent-solid: #5b5fe6;
+  --on-accent: #ffffff;
+  --ok: #15803d;
+  --warn: #b45309;
+  --bad: #dc2626;
+  --bad-solid: #dc2626;
+  --backdrop: rgb(24 24 27 / 0.35);
+  --star: #f59e0b;
+  --chart-1: #4f46e5;
+  --chart-2: #a5b4fc;
+  --chart-3: #a1a1aa;
+  --grid: rgb(0 0 0 / 0.13);
+  --edge: #c4c4cc;
+  --edge-active: #9a9aa5;
+  --node-shadow: 0 1px 2px rgb(0 0 0 / 0.05), 0 8px 20px -12px rgb(0 0 0 / 0.2);
+  --pop-shadow: 0 24px 60px -20px rgb(0 0 0 / 0.25);
 }
 
 html,
@@ -19,8 +110,8 @@ body,
 
 body {
   margin: 0;
-  background: var(--color-canvas);
-  color: #e2e8f0;
+  background: var(--canvas);
+  color: var(--fg);
   font-family: var(--font-sans);
   font-feature-settings: "cv11", "ss01";
   -webkit-font-smoothing: antialiased;
@@ -29,11 +120,11 @@ body {
 
 * {
   scrollbar-width: thin;
-  scrollbar-color: rgba(255, 255, 255, 0.14) transparent;
+  scrollbar-color: var(--line-strong) transparent;
 }
 
 ::selection {
-  background: rgba(56, 189, 248, 0.35);
+  background: color-mix(in oklab, var(--accent-solid) 32%, transparent);
 }
 
 /* ------------------------------------------------------------------------ */
@@ -41,37 +132,35 @@ body {
 /* ------------------------------------------------------------------------ */
 
 .stampede-canvas {
-  background:
-    radial-gradient(60rem 30rem at 20% -10%, rgba(56, 189, 248, 0.07), transparent 60%),
-    radial-gradient(50rem 30rem at 100% 110%, rgba(167, 139, 250, 0.07), transparent 60%),
-    var(--color-canvas);
+  background: var(--canvas);
 }
 
-.react-flow.dark {
+.react-flow {
   --xy-background-color: transparent;
-  --xy-edge-stroke: #64748b;
-  --xy-connectionline-stroke: #38bdf8;
-  --xy-minimap-background-color: rgba(12, 17, 29, 0.92);
-  --xy-minimap-mask-background-color: rgba(5, 8, 16, 0.72);
-  --xy-controls-button-background-color: #111827;
-  --xy-controls-button-background-color-hover: #1e293b;
-  --xy-controls-button-color: #cbd5e1;
-  --xy-controls-button-color-hover: #ffffff;
-  --xy-controls-button-border-color: rgba(255, 255, 255, 0.07);
-  --xy-controls-box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.7);
+  --xy-background-pattern-color: var(--grid);
+  --xy-edge-stroke: var(--edge);
+  --xy-connectionline-stroke: var(--accent-solid);
+  --xy-minimap-background-color: var(--panel);
+  --xy-minimap-mask-background-color: color-mix(in oklab, var(--canvas) 70%, transparent);
+  --xy-controls-button-background-color: var(--panel);
+  --xy-controls-button-background-color-hover: var(--raised);
+  --xy-controls-button-color: var(--fg-muted);
+  --xy-controls-button-color-hover: var(--fg);
+  --xy-controls-button-border-color: var(--line);
+  --xy-controls-box-shadow: var(--node-shadow);
   --xy-attribution-background-color: transparent;
-  --xy-selection-background-color: rgba(56, 189, 248, 0.07);
-  --xy-selection-border: 1px dashed rgba(56, 189, 248, 0.6);
+  --xy-selection-background-color: color-mix(in oklab, var(--accent-solid) 8%, transparent);
+  --xy-selection-border: 1px dashed color-mix(in oklab, var(--accent-solid) 60%, transparent);
 }
 
 .react-flow__attribution a {
-  color: #334155 !important;
+  color: var(--fg-faint) !important;
 }
 
 .react-flow__controls.stampede-controls {
   overflow: hidden;
   border-radius: 10px;
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  border: 1px solid var(--line);
 }
 
 .react-flow__controls.stampede-controls svg {
@@ -81,7 +170,7 @@ body {
 .react-flow__minimap.stampede-minimap {
   overflow: hidden;
   border-radius: 12px;
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  border: 1px solid var(--line);
 }
 
 .react-flow__node:focus-visible {
@@ -89,7 +178,7 @@ body {
 }
 
 .react-flow__node:focus-visible .stampede-node {
-  outline: 2px solid #38bdf8;
+  outline: 2px solid var(--accent-solid);
   outline-offset: 3px;
 }
 
@@ -102,75 +191,57 @@ body {
   width: 220px;
   padding: 12px;
   border-radius: 14px;
-  background:
-    linear-gradient(180deg, rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0.012) 60%),
-    #0e1424;
-  border: 1px solid rgba(255, 255, 255, 0.09);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.04),
-    0 12px 32px -14px rgba(0, 0, 0, 0.8);
+  background: var(--raised);
+  border: 1px solid var(--line);
+  box-shadow: var(--node-shadow);
   transition:
     border-color 0.2s,
     box-shadow 0.25s,
     background 0.25s;
 }
 
-.stampede-node::before {
-  content: "";
-  position: absolute;
-  top: -1px;
-  left: 18px;
-  right: 18px;
-  height: 1px;
-  background: linear-gradient(90deg, transparent, var(--accent), transparent);
-  opacity: 0.7;
-}
-
 .stampede-node:hover {
-  border-color: rgba(255, 255, 255, 0.18);
+  border-color: var(--line-strong);
 }
 
 .stampede-node.status-warn {
-  border-color: rgba(251, 191, 36, 0.5);
+  border-color: color-mix(in oklab, var(--warn) 55%, transparent);
   box-shadow:
-    0 0 0 1px rgba(251, 191, 36, 0.15),
-    0 0 22px -8px rgba(251, 191, 36, 0.45),
-    0 12px 32px -14px rgba(0, 0, 0, 0.8);
+    0 0 0 1px color-mix(in oklab, var(--warn) 18%, transparent),
+    var(--node-shadow);
 }
 
 .stampede-node.status-hot {
-  border-color: rgba(251, 113, 133, 0.7);
+  border-color: color-mix(in oklab, var(--bad) 75%, transparent);
   animation: stampede-hot 1.3s ease-in-out infinite;
 }
 
 .stampede-node.status-down {
-  border-color: rgba(239, 68, 68, 0.75);
+  border-color: var(--bad);
   background:
-    repeating-linear-gradient(135deg, rgba(239, 68, 68, 0.07) 0 8px, transparent 8px 16px),
-    #130d15;
+    repeating-linear-gradient(135deg, color-mix(in oklab, var(--bad) 9%, transparent) 0 8px, transparent 8px 16px),
+    var(--raised);
 }
 
 .stampede-node.is-selected {
-  border-color: color-mix(in oklab, var(--accent) 75%, white 10%);
+  border-color: var(--accent-solid);
   box-shadow:
-    0 0 0 1px color-mix(in oklab, var(--accent) 60%, transparent),
-    0 0 30px -6px color-mix(in oklab, var(--accent) 55%, transparent),
-    0 12px 32px -14px rgba(0, 0, 0, 0.8);
+    0 0 0 1px var(--accent-solid),
+    0 0 0 5px color-mix(in oklab, var(--accent-solid) 18%, transparent),
+    var(--node-shadow);
 }
 
 @keyframes stampede-hot {
   0%,
   100% {
     box-shadow:
-      0 0 0 1px rgba(251, 113, 133, 0.3),
-      0 0 18px -6px rgba(251, 113, 133, 0.55),
-      0 12px 32px -14px rgba(0, 0, 0, 0.8);
+      0 0 0 1px color-mix(in oklab, var(--bad) 25%, transparent),
+      var(--node-shadow);
   }
   50% {
     box-shadow:
-      0 0 0 1px rgba(251, 113, 133, 0.65),
-      0 0 34px -4px rgba(251, 113, 133, 0.8),
-      0 12px 32px -14px rgba(0, 0, 0, 0.8);
+      0 0 0 4px color-mix(in oklab, var(--bad) 22%, transparent),
+      var(--node-shadow);
   }
 }
 
@@ -182,27 +253,24 @@ body {
 }
 
 .dot-idle {
-  background: #475569;
+  background: var(--fg-faint);
 }
 
 .dot-ok {
-  background: #34d399;
-  box-shadow: 0 0 8px rgba(52, 211, 153, 0.75);
+  background: var(--ok);
 }
 
 .dot-warn {
-  background: #fbbf24;
-  box-shadow: 0 0 8px rgba(251, 191, 36, 0.75);
+  background: var(--warn);
 }
 
 .dot-hot {
-  background: #fb7185;
-  box-shadow: 0 0 10px rgba(251, 113, 133, 0.9);
+  background: var(--bad);
   animation: stampede-blink 0.9s ease-in-out infinite;
 }
 
 .dot-down {
-  background: #ef4444;
+  background: var(--bad);
 }
 
 @keyframes stampede-blink {
@@ -212,20 +280,20 @@ body {
 }
 
 .bar-idle {
-  background: #475569;
+  background: var(--fg-faint);
 }
 
 .bar-ok {
-  background: linear-gradient(90deg, #10b981, #34d399);
+  background: var(--ok);
 }
 
 .bar-warn {
-  background: linear-gradient(90deg, #f59e0b, #fbbf24);
+  background: var(--warn);
 }
 
 .bar-hot,
 .bar-down {
-  background: linear-gradient(90deg, #e11d48, #fb7185);
+  background: var(--bad);
 }
 
 /* Connection handles */
@@ -233,22 +301,24 @@ body {
   width: 12px;
   height: 12px;
   border-radius: 9999px;
-  background: #0e1424;
-  border: 2px solid color-mix(in oklab, var(--accent) 80%, white 15%);
+  background: var(--raised);
+  border: 2px solid var(--fg-faint);
   transition:
     scale 0.15s,
-    background 0.15s;
+    background 0.15s,
+    border-color 0.15s;
 }
 
 .react-flow .stampede-handle:hover,
 .react-flow .stampede-handle.connectingto {
   scale: 1.4;
-  background: var(--accent);
+  border-color: var(--accent-solid);
+  background: var(--accent-solid);
 }
 
 .react-flow .stampede-handle.connectingto:not(.valid) {
-  border-color: #f43f5e;
-  background: #f43f5e;
+  border-color: var(--bad-solid);
+  background: var(--bad-solid);
 }
 
 /* Edges */
@@ -259,7 +329,7 @@ body {
 }
 
 .stampede-edge.is-selected {
-  filter: drop-shadow(0 0 5px rgba(56, 189, 248, 0.7));
+  filter: drop-shadow(0 0 4px color-mix(in oklab, var(--accent-solid) 70%, transparent));
 }
 
 .react-flow__edge:hover .stampede-edge {
@@ -286,20 +356,20 @@ body {
   height: 4px;
   border-radius: 9999px;
   background:
-    linear-gradient(90deg, #22d3ee, #a78bfa) 0 0 / var(--fill, 0%) 100% no-repeat,
-    rgba(255, 255, 255, 0.1);
+    linear-gradient(var(--accent-solid), var(--accent-solid)) 0 0 / var(--fill, 0%) 100% no-repeat,
+    var(--line-strong);
 }
 
 .stampede-range::-moz-range-track {
   height: 4px;
   border-radius: 9999px;
-  background: rgba(255, 255, 255, 0.1);
+  background: var(--line-strong);
 }
 
 .stampede-range::-moz-range-progress {
   height: 4px;
   border-radius: 9999px;
-  background: linear-gradient(90deg, #22d3ee, #a78bfa);
+  background: var(--accent-solid);
 }
 
 .stampede-range::-webkit-slider-thumb {
@@ -311,8 +381,8 @@ body {
   border-radius: 9999px;
   background: #ffffff;
   box-shadow:
-    0 0 0 3px rgba(34, 211, 238, 0.22),
-    0 2px 6px rgba(0, 0, 0, 0.5);
+    0 0 0 1px rgb(0 0 0 / 0.12),
+    0 1px 3px rgb(0 0 0 / 0.35);
   transition: box-shadow 0.15s;
 }
 
@@ -323,15 +393,15 @@ body {
   border-radius: 9999px;
   background: #ffffff;
   box-shadow:
-    0 0 0 3px rgba(34, 211, 238, 0.22),
-    0 2px 6px rgba(0, 0, 0, 0.5);
+    0 0 0 1px rgb(0 0 0 / 0.12),
+    0 1px 3px rgb(0 0 0 / 0.35);
 }
 
 .stampede-range:hover::-webkit-slider-thumb,
 .stampede-range:focus-visible::-webkit-slider-thumb {
   box-shadow:
-    0 0 0 5px rgba(34, 211, 238, 0.3),
-    0 2px 6px rgba(0, 0, 0, 0.5);
+    0 0 0 4px color-mix(in oklab, var(--accent-solid) 28%, transparent),
+    0 1px 3px rgb(0 0 0 / 0.35);
 }
 
 .stampede-range:disabled {

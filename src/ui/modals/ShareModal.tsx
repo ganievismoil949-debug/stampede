@@ -31,15 +31,15 @@ function CopyField({ label, value, hint }: { label: string; value: string; hint?
   return (
     <div>
       <div className="mb-1.5 flex items-baseline justify-between">
-        <span className="text-[12px] font-medium text-slate-300">{label}</span>
-        {hint && <span className="text-[11px] text-slate-500">{hint}</span>}
+        <span className="text-[12px] font-medium text-fg-muted">{label}</span>
+        {hint && <span className="text-[11px] text-fg-subtle">{hint}</span>}
       </div>
       <div className="flex gap-2">
         <input
           readOnly
           value={value}
           onFocus={(e) => e.target.select()}
-          className="h-9 min-w-0 flex-1 rounded-lg border border-white/10 bg-black/30 px-3 font-mono text-[11.5px] text-slate-300 outline-none focus:border-cyan-400/50"
+          className="h-9 min-w-0 flex-1 rounded-lg border border-fg/10 bg-inset px-3 font-mono text-[11.5px] text-fg-muted outline-none focus:border-accent/50"
           aria-label={label}
         />
         <Button
@@ -124,7 +124,7 @@ export function ShareModal() {
       width="max-w-xl"
       title={
         <span className="flex items-center gap-2">
-          <Share2 size={18} className="text-cyan-300" /> Share &amp; export
+          <Share2 size={18} className="text-accent" /> Share &amp; export
         </span>
       }
       subtitle="The whole design lives in the link itself — no account, no server, nothing uploaded."
@@ -133,7 +133,7 @@ export function ShareModal() {
         <CopyField label="Link to this design" value={link} hint={`${link.length.toLocaleString()} characters`} />
         <CopyField label="Embed in a blog post or docs" value={embed} hint="live, interactive, read-only" />
         <div>
-          <div className="mb-1.5 text-[12px] font-medium text-slate-300">Export</div>
+          <div className="mb-1.5 text-[12px] font-medium text-fg-muted">Export</div>
           <div className="grid grid-cols-3 gap-2">
             <Button variant="secondary" className="h-10" onClick={png} disabled={busy}>
               <ImageDown size={15} /> {busy ? 'Rendering…' : 'PNG image'}
@@ -147,7 +147,7 @@ export function ShareModal() {
           </div>
           <input ref={file} type="file" accept="application/json,.json" className="hidden" onChange={onImport} />
         </div>
-        <p className="flex gap-2 text-[11.5px] leading-snug text-slate-500">
+        <p className="flex gap-2 text-[11.5px] leading-snug text-fg-subtle">
           <Link size={13} className="mt-px shrink-0" />
           Anyone with the link sees your design exactly as it is now — later edits are not synced. Shared links open in the sandbox.
         </p>

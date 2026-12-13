@@ -25,15 +25,15 @@ export function Sparkline({
   return (
     <div>
       <div className="mb-0.5 flex items-baseline justify-between text-[11px]">
-        <span className="text-slate-400">{label}</span>
-        <span className="font-mono tabular-nums text-slate-100">{format(last)}</span>
+        <span className="text-fg-subtle">{label}</span>
+        <span className="font-mono tabular-nums text-fg">{format(last)}</span>
       </div>
       <svg viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="none" className="h-[34px] w-full overflow-visible">
         {danger !== undefined && danger <= max && (
-          <line x1={0} x2={W} y1={H - (danger / max) * (H - 3) - 1.5} y2={H - (danger / max) * (H - 3) - 1.5} stroke="#fb7185" strokeOpacity={0.4} strokeDasharray="3 3" vectorEffect="non-scaling-stroke" />
+          <line x1={0} x2={W} y1={H - (danger / max) * (H - 3) - 1.5} y2={H - (danger / max) * (H - 3) - 1.5} style={{ stroke: 'var(--bad)' }} strokeOpacity={0.5} strokeDasharray="3 3" vectorEffect="non-scaling-stroke" />
         )}
-        <path d={`${line}L${W},${H}L0,${H}Z`} fill={color} fillOpacity={0.12} />
-        <path d={line} fill="none" stroke={color} strokeWidth={1.5} vectorEffect="non-scaling-stroke" />
+        <path d={`${line}L${W},${H}L0,${H}Z`} style={{ fill: color }} fillOpacity={0.12} />
+        <path d={line} fill="none" style={{ stroke: color }} strokeWidth={1.5} vectorEffect="non-scaling-stroke" />
       </svg>
     </div>
   );
@@ -118,17 +118,17 @@ export function TimeChart({
   // Lines are drawn top layer first so the layer below wins where they touch.
   const lines = stack ? [...paths].reverse() : paths;
   return (
-    <div className={cx('flex min-h-0 min-w-0 flex-col rounded-xl border border-white/[0.06] bg-black/20 px-2.5 pb-2 pt-2', className)}>
+    <div className={cx('flex min-h-0 min-w-0 flex-col rounded-xl border border-fg/[0.06] bg-inset px-2.5 pb-2 pt-2', className)}>
       <div className="flex items-baseline justify-between gap-2">
-        <span className="truncate text-[11px] font-semibold text-slate-300">{title}</span>
-        <span className="font-mono text-[9.5px] text-slate-500">{n ? fmtClock(t[cur]) : ''}</span>
+        <span className="truncate text-[11px] font-semibold text-fg-muted">{title}</span>
+        <span className="font-mono text-[9.5px] text-fg-subtle">{n ? fmtClock(t[cur]) : ''}</span>
       </div>
       <div className="mt-0.5 flex flex-wrap gap-x-2.5">
         {series.map((s) => (
-          <span key={s.key} className="inline-flex items-center gap-1 whitespace-nowrap text-[10px] text-slate-400">
+          <span key={s.key} className="inline-flex items-center gap-1 whitespace-nowrap text-[10px] text-fg-subtle">
             <span className="h-1.5 w-1.5 rounded-full" style={{ background: s.color }} />
             {s.label}
-            <span className="font-mono tabular-nums text-slate-100">{n ? format(s.values[cur] ?? 0) : '—'}</span>
+            <span className="font-mono tabular-nums text-fg">{n ? format(s.values[cur] ?? 0) : '—'}</span>
           </span>
         ))}
       </div>
@@ -142,25 +142,25 @@ export function TimeChart({
           onMouseLeave={() => setHover(null)}
         >
           {[0.25, 0.5, 0.75, 1].map((f) => (
-            <line key={f} x1={0} x2={W} y1={H - 2 - f * (H - 6)} y2={H - 2 - f * (H - 6)} stroke="white" strokeOpacity={0.05} vectorEffect="non-scaling-stroke" />
+            <line key={f} x1={0} x2={W} y1={H - 2 - f * (H - 6)} y2={H - 2 - f * (H - 6)} style={{ stroke: 'var(--fg)' }} strokeOpacity={0.07} vectorEffect="non-scaling-stroke" />
           ))}
           {markers
             .filter((m) => m.t >= t0 && m.t <= t1)
             .map((m) => (
-              <line key={`${m.t}-${m.label}`} x1={xOf(m.t)} x2={xOf(m.t)} y1={0} y2={H} stroke={m.color} strokeOpacity={0.55} strokeDasharray="3 3" vectorEffect="non-scaling-stroke">
+              <line key={`${m.t}-${m.label}`} x1={xOf(m.t)} x2={xOf(m.t)} y1={0} y2={H} style={{ stroke: m.color }} strokeOpacity={0.6} strokeDasharray="3 3" vectorEffect="non-scaling-stroke">
                 <title>{m.label}</title>
               </line>
             ))}
-          {paths.map(({ s, area }) => area && <path key={`a-${s.key}`} d={area} fill={s.color} fillOpacity={0.16} />)}
+          {paths.map(({ s, area }) => area && <path key={`a-${s.key}`} d={area} style={{ fill: s.color }} fillOpacity={0.14} />)}
           {lines.map(
             ({ s, line, empty }) =>
-              !empty && <path key={`l-${s.key}`} d={line} fill="none" stroke={s.color} strokeWidth={1.6} vectorEffect="non-scaling-stroke" strokeLinejoin="round" />,
+              !empty && <path key={`l-${s.key}`} d={line} fill="none" style={{ stroke: s.color }} strokeWidth={1.6} vectorEffect="non-scaling-stroke" strokeLinejoin="round" />,
           )}
           {hover !== null && n > 0 && (
-            <line x1={xOf(t[hover])} x2={xOf(t[hover])} y1={0} y2={H} stroke="white" strokeOpacity={0.35} vectorEffect="non-scaling-stroke" />
+            <line x1={xOf(t[hover])} x2={xOf(t[hover])} y1={0} y2={H} style={{ stroke: 'var(--fg)' }} strokeOpacity={0.3} vectorEffect="non-scaling-stroke" />
           )}
         </svg>
-        <div className="pointer-events-none absolute left-1 top-0 font-mono text-[9.5px] text-slate-500">{format(max)}</div>
+        <div className="pointer-events-none absolute left-1 top-0 font-mono text-[9.5px] text-fg-subtle">{format(max)}</div>
       </div>
     </div>
   );

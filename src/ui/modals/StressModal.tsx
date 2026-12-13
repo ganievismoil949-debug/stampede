@@ -82,7 +82,7 @@ export function StressModal() {
       width="max-w-3xl"
       title={
         <span className="flex items-center gap-2">
-          <Gauge size={18} className="text-rose-300" /> Find the breaking point
+          <Gauge size={18} className="text-bad" /> Find the breaking point
         </span>
       }
       subtitle="Stampede re-runs your design at higher and higher traffic until it misses your service-level objective (SLO)."
@@ -90,11 +90,11 @@ export function StressModal() {
       <div className="space-y-4 px-6 py-5">
         <div className="flex flex-wrap items-end gap-3">
           <label className="block">
-            <span className="mb-1 block text-[11px] font-medium text-slate-400">p99 latency must stay under</span>
+            <span className="mb-1 block text-[11px] font-medium text-fg-subtle">p99 latency must stay under</span>
             <NumberField className="w-32" value={p99} min={10} max={60000} integer suffix="ms" onCommit={setP99} label="p99 SLO" />
           </label>
           <label className="block">
-            <span className="mb-1 block text-[11px] font-medium text-slate-400">Error rate must stay under</span>
+            <span className="mb-1 block text-[11px] font-medium text-fg-subtle">Error rate must stay under</span>
             <NumberField className="w-28" value={errPct} min={0.01} max={50} suffix="%" onCommit={setErrPct} label="Error-rate SLO" />
           </label>
           <div className="flex-1" />
@@ -106,40 +106,40 @@ export function StressModal() {
         <SweepChart points={points} sloP99={p99} running={status === 'running'} />
 
         {status === 'running' && (
-          <div className="h-1 overflow-hidden rounded-full bg-white/[0.07]">
-            <div className="h-full bg-gradient-to-r from-cyan-400 to-rose-400 transition-[width]" style={{ width: `${total ? Math.min(100, (points.length / total) * 100) : 4}%` }} />
+          <div className="h-1 overflow-hidden rounded-full bg-fg/[0.07]">
+            <div className="h-full bg-accent-solid transition-[width]" style={{ width: `${total ? Math.min(100, (points.length / total) * 100) : 4}%` }} />
           </div>
         )}
-        {status === 'error' && <p className="text-sm text-rose-300">Something went wrong: {error}</p>}
+        {status === 'error' && <p className="text-sm text-bad">Something went wrong: {error}</p>}
 
         {status === 'done' && result && (
           <div className="grid gap-3 sm:grid-cols-2">
-            <div className="rounded-xl border border-emerald-400/20 bg-emerald-500/[0.06] p-4">
-              <div className="text-[10.5px] font-semibold uppercase tracking-[0.12em] text-emerald-300/90">Handles up to</div>
+            <div className="rounded-xl border border-line bg-fg/[0.03] p-4">
+              <div className="text-[10.5px] font-semibold uppercase tracking-[0.12em] text-ok">Handles up to</div>
               {pass ? (
                 <>
-                  <div className="mt-1 font-mono text-3xl font-semibold text-white">×{pass.multiplier}</div>
-                  <div className="mt-0.5 text-[12.5px] text-slate-400">
+                  <div className="mt-1 font-mono text-3xl font-semibold text-fg">×{pass.multiplier}</div>
+                  <div className="mt-0.5 text-[12.5px] text-fg-subtle">
                     today&apos;s traffic — about {fmtRate(pass.offeredRps)} at p99 {fmtMs(pass.p99)}, {fmtMoney(pass.cost)}/mo
                   </div>
                 </>
               ) : (
-                <div className="mt-1 text-[13px] text-slate-300">Not even ×{points[0]?.multiplier ?? 0.25} of today&apos;s traffic. Check the Design review tab first.</div>
+                <div className="mt-1 text-[13px] text-fg-muted">Not even ×{points[0]?.multiplier ?? 0.25} of today&apos;s traffic. Check the Design review tab first.</div>
               )}
             </div>
-            <div className="rounded-xl border border-rose-400/20 bg-rose-500/[0.06] p-4">
-              <div className="text-[10.5px] font-semibold uppercase tracking-[0.12em] text-rose-300/90">First breaks at</div>
+            <div className="rounded-xl border border-line bg-fg/[0.03] p-4">
+              <div className="text-[10.5px] font-semibold uppercase tracking-[0.12em] text-bad">First breaks at</div>
               {fail ? (
                 <>
                   <div className="mt-1 flex items-baseline gap-2">
-                    <span className="font-mono text-3xl font-semibold text-white">×{fail.multiplier}</span>
-                    <span className="text-[12px] text-slate-400">
+                    <span className="font-mono text-3xl font-semibold text-fg">×{fail.multiplier}</span>
+                    <span className="text-[12px] text-fg-subtle">
                       p99 {fmtMs(fail.p99)} · {fmtPct(fail.errorRate)} errors
                     </span>
                   </div>
                   {fail.bottleneckLabel && (
-                    <div className="mt-1 text-[12.5px] text-slate-300">
-                      Bottleneck: <b className="text-white">{fail.bottleneckLabel}</b> at {fmtPct(fail.bottleneckUtil, 0)} utilization
+                    <div className="mt-1 text-[12.5px] text-fg-muted">
+                      Bottleneck: <b className="text-fg">{fail.bottleneckLabel}</b> at {fmtPct(fail.bottleneckUtil, 0)} utilization
                     </div>
                   )}
                   <div className="mt-3 flex flex-wrap gap-2">
@@ -154,16 +154,16 @@ export function StressModal() {
                   </div>
                 </>
               ) : (
-                <div className="mt-1 text-[13px] text-slate-300">Nothing broke up to ×{points[points.length - 1]?.multiplier}. Your design may be over-provisioned — check the cost.</div>
+                <div className="mt-1 text-[13px] text-fg-muted">Nothing broke up to ×{points[points.length - 1]?.multiplier}. Your design may be over-provisioned — check the cost.</div>
               )}
             </div>
           </div>
         )}
 
         {points.length > 0 && (
-          <div className="overflow-hidden rounded-xl border border-white/[0.07]">
+          <div className="overflow-hidden rounded-xl border border-fg/[0.07]">
             <table className="w-full text-left font-mono text-[11.5px]">
-              <thead className="bg-white/[0.03] font-sans text-[10.5px] uppercase tracking-wider text-slate-500">
+              <thead className="bg-fg/[0.03] font-sans text-[10.5px] uppercase tracking-wider text-fg-subtle">
                 <tr>
                   <th className="px-3 py-1.5 font-semibold">Load</th>
                   <th className="px-3 py-1.5 font-semibold">Offered</th>
@@ -175,14 +175,14 @@ export function StressModal() {
               </thead>
               <tbody>
                 {points.map((pt) => (
-                  <tr key={pt.multiplier} className={cx('border-t border-white/[0.04]', pt.pass ? 'text-slate-300' : 'text-rose-200')}>
+                  <tr key={pt.multiplier} className={cx('border-t border-fg/[0.04]', pt.pass ? 'text-fg-muted' : 'text-bad')}>
                     <td className="px-3 py-1">×{pt.multiplier}</td>
                     <td className="px-3 py-1">{fmtRate(pt.offeredRps)}</td>
                     <td className="px-3 py-1">{fmtMs(pt.p99)}</td>
                     <td className="px-3 py-1">{fmtPct(pt.errorRate)}</td>
                     <td className="px-3 py-1">{fmtMoney(pt.cost)}</td>
                     <td className="truncate px-3 py-1 font-sans">
-                      {pt.bottleneckLabel ?? '—'} <span className="font-mono text-slate-500">{pt.bottleneckLabel ? fmtPct(pt.bottleneckUtil, 0) : ''}</span>
+                      {pt.bottleneckLabel ?? '—'} <span className="font-mono text-fg-subtle">{pt.bottleneckLabel ? fmtPct(pt.bottleneckUtil, 0) : ''}</span>
                     </td>
                   </tr>
                 ))}
@@ -213,45 +213,39 @@ function SweepChart({ points, sloP99, running }: { points: SweepPoint[]; sloP99:
   const line = points.map((p, i) => `${i ? 'L' : 'M'}${x(p.multiplier).toFixed(1)},${y(Math.max(1, p.p99)).toFixed(1)}`).join('');
 
   return (
-    <div className="rounded-xl border border-white/[0.07] bg-black/25 p-2">
+    <div className="rounded-xl border border-fg/[0.07] bg-inset p-2">
       <svg viewBox={`0 0 ${W} ${H}`} className="block w-full">
         {yTicks.map((v) => (
           <g key={v}>
-            <line x1={L} x2={W - 8} y1={y(v)} y2={y(v)} stroke="white" strokeOpacity={0.05} />
-            <text x={L - 6} y={y(v) + 3.5} textAnchor="end" className="fill-slate-500 font-mono" fontSize={10}>
+            <line x1={L} x2={W - 8} y1={y(v)} y2={y(v)} style={{ stroke: 'var(--fg)' }} strokeOpacity={0.07} />
+            <text x={L - 6} y={y(v) + 3.5} textAnchor="end" className="fill-fg-subtle font-mono" fontSize={10}>
               {fmtMs(v)}
             </text>
           </g>
         ))}
         {xTicks.map((m) => (
-          <text key={m} x={x(m)} y={H - 6} textAnchor="middle" className="fill-slate-500 font-mono" fontSize={10}>
+          <text key={m} x={x(m)} y={H - 6} textAnchor="middle" className="fill-fg-subtle font-mono" fontSize={10}>
             ×{m}
           </text>
         ))}
-        <line x1={x(1)} x2={x(1)} y1={8} y2={H - B} stroke="#38bdf8" strokeOpacity={0.35} strokeDasharray="2 4" />
-        <text x={x(1) + 4} y={18} className="fill-sky-300/70" fontSize={10}>
+        <line x1={x(1)} x2={x(1)} y1={8} y2={H - B} style={{ stroke: 'var(--accent)' }} strokeOpacity={0.5} strokeDasharray="2 4" />
+        <text x={x(1) + 4} y={18} className="fill-accent/70" fontSize={10}>
           today
         </text>
-        <line x1={L} x2={W - 8} y1={y(sloP99)} y2={y(sloP99)} stroke="#fb7185" strokeOpacity={0.7} strokeDasharray="6 4" />
-        <text x={W - 10} y={y(sloP99) - 5} textAnchor="end" className="fill-rose-300" fontSize={10}>
+        <line x1={L} x2={W - 8} y1={y(sloP99)} y2={y(sloP99)} style={{ stroke: 'var(--bad)' }} strokeOpacity={0.7} strokeDasharray="6 4" />
+        <text x={W - 10} y={y(sloP99) - 5} textAnchor="end" className="fill-bad" fontSize={10}>
           SLO {fmtMs(sloP99)}
         </text>
-        {points.length > 1 && <path d={line} fill="none" stroke="url(#sweep-grad)" strokeWidth={2.5} strokeLinejoin="round" />}
-        <defs>
-          <linearGradient id="sweep-grad" x1="0" x2="1" y1="0" y2="0">
-            <stop offset="0" stopColor="#22d3ee" />
-            <stop offset="1" stopColor="#fb7185" />
-          </linearGradient>
-        </defs>
+        {points.length > 1 && <path d={line} fill="none" style={{ stroke: 'var(--chart-1)' }} strokeWidth={2.5} strokeLinejoin="round" />}
         {points.map((p) => (
-          <circle key={p.multiplier} cx={x(p.multiplier)} cy={y(Math.max(1, p.p99))} r={4.5} fill={p.pass ? '#34d399' : '#fb7185'} stroke="#0b0f19" strokeWidth={2}>
+          <circle key={p.multiplier} cx={x(p.multiplier)} cy={y(Math.max(1, p.p99))} r={4.5} style={{ fill: p.pass ? 'var(--chart-1)' : 'var(--bad)', stroke: 'var(--inset)' }} strokeWidth={2}>
             <title>
               ×{p.multiplier}: p99 {fmtMs(p.p99)}, errors {fmtPct(p.errorRate)}
             </title>
           </circle>
         ))}
         {!points.length && (
-          <text x={W / 2} y={H / 2} textAnchor="middle" className="fill-slate-500" fontSize={12}>
+          <text x={W / 2} y={H / 2} textAnchor="middle" className="fill-fg-subtle" fontSize={12}>
             {running ? 'Warming up the first run…' : 'Press “Find it” to start the sweep.'}
           </text>
         )}

@@ -21,18 +21,18 @@ export function ParamControl<K extends string>({
   return (
     <div className={cx('py-1.5', off && 'opacity-70')}>
       <div className="mb-1 flex items-center gap-1.5">
-        <label className="flex-1 truncate text-[12px] text-slate-300" title={spec.help}>
+        <label className="flex-1 truncate text-[12px] text-fg-muted" title={spec.help}>
           {spec.label}
         </label>
         {locked && (
-          <span title={lockedReason} className="text-slate-500">
+          <span title={lockedReason} className="text-fg-subtle">
             <Lock size={11} />
           </span>
         )}
         {spec.help && (
-          <span className="group relative text-slate-500 hover:text-slate-300">
+          <span className="group relative text-fg-subtle hover:text-fg-muted">
             <Info size={12} />
-            <span className="pointer-events-none absolute right-0 top-5 z-30 hidden w-64 rounded-lg border border-white/10 bg-[#0b1020] p-2.5 text-[11.5px] leading-snug text-slate-300 shadow-xl group-hover:block">
+            <span className="pointer-events-none absolute right-0 top-5 z-30 hidden w-64 rounded-lg border border-fg/10 bg-raised p-2.5 text-[11.5px] leading-snug text-fg-muted shadow-pop group-hover:block">
               {spec.help}
             </span>
           </span>

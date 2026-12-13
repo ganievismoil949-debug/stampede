@@ -13,11 +13,11 @@ queues fill up, latency hockey-stick and failures cascade. Then fix your design 
 [**▶ Try it live**](https://your-username.github.io/stampede/) &nbsp;·&nbsp; [Challenges](#-challenges) &nbsp;·&nbsp; [How it works](#-how-the-simulation-works) &nbsp;·&nbsp; [Contributing](CONTRIBUTING.md)
 
 [![CI](https://github.com/your-username/stampede/actions/workflows/ci.yml/badge.svg)](https://github.com/your-username/stampede/actions/workflows/ci.yml)
-[![License: MIT](https://img.shields.io/badge/license-MIT-22d3ee.svg)](LICENSE)
-[![No backend](https://img.shields.io/badge/backend-none%20·%20runs%20in%20your%20browser-a78bfa.svg)](#-sharing-and-embedding)
-[![PRs welcome](https://img.shields.io/badge/PRs-welcome-f472b6.svg)](CONTRIBUTING.md)
+[![License: MIT](https://img.shields.io/badge/license-MIT-5b5fe6.svg)](LICENSE)
+[![No backend](https://img.shields.io/badge/backend-none%20·%20runs%20in%20your%20browser-5b5fe6.svg)](#-sharing-and-embedding)
+[![PRs welcome](https://img.shields.io/badge/PRs-welcome-5b5fe6.svg)](CONTRIBUTING.md)
 
-<img src="docs/demo.gif" width="100%" alt="A classic web app under three times its normal traffic: the App Server turns red with a Bottleneck ribbon and the error rate passes 50%. Scaling it from 8 to 24 instances brings errors back to 0% and p99 latency down to 114 ms, while the monthly cost goes up." />
+<img src="docs/demo.gif" width="100%" alt="A classic web app under three times its normal traffic: the App Server turns red with a Bottleneck ribbon and the error rate passes 50%. Scaling it from 8 to 24 instances brings errors back to 0% and p99 latency down to about 110 ms, while the monthly cost goes up." />
 
 <sub>Triple the traffic → the App Server melts → scale it out → it recovers (and costs more). Real simulation, real time.</sub>
 
@@ -83,17 +83,21 @@ database. You see **what** breaks, **why** it breaks, and **what it costs** to f
 - **Share links** carry the whole design in the URL. Nothing is uploaded, because there is no server.
 - **Embed** a live, read-only simulation in a blog post, docs page or slide deck with one `<iframe>`.
 - **Export** a high-resolution PNG, or import and export JSON.
-- Autosave, undo / redo and keyboard shortcuts.
+- Dark and light themes, autosave, undo / redo and keyboard shortcuts.
 
 ## 📸 Screenshots
 
 | Challenges with live objectives | Stars, and what you just learned |
 | :---: | :---: |
-| ![Challenge 1, Front Page of the Internet, running: the single App Server is at 300% utilization with a Bottleneck ribbon, and the objectives panel shows p99 latency at 4.02 s against a 250 ms target.](docs/challenge.png) | ![Result dialog: Flawless, three stars, every objective met, followed by the lesson about horizontal scaling and headroom.](docs/result.png) |
+| ![Challenge 1, Front Page of the Internet, running: the single App Server is at 300% utilization with a Bottleneck ribbon, and the objectives panel shows p99 latency at 4.48 s against a 250 ms target.](docs/challenge.png) | ![Result dialog: Flawless, three stars, every objective met, followed by the lesson about horizontal scaling and headroom.](docs/result.png) |
 | **Find the breaking point** | **Distributed traces** |
 | ![Breaking-point sweep: the design handles ×1.25 of today's traffic and first breaks at ×1.5, with the Storefront BFF at 100% utilization.](docs/breaking-point.png) | ![Trace waterfall of a slow read: Users, Load Balancer, Web App and Redis, with the time spent in each hop.](docs/traces.png) |
 | **Chaos: crash the database** | **Templates** |
 | ![The PostgreSQL primary has been crashed: the node is striped red, errors spike to 10% and the charts mark the moment of the crash.](docs/chaos.png) | ![Template picker with seven architectures, including e-commerce checkout, video platform and social feed.](docs/templates.png) |
+
+**Dark or light.** Switch with the sun / moon button in the top bar, or add `?theme=light` to any link.
+
+![The classic web app in the light theme: the Web App server is selected, its Live tab shows utilization, response time and cost, and the charts run along the bottom.](docs/light.png)
 
 ## 🏆 Challenges
 
@@ -180,6 +184,9 @@ To embed a live, read-only simulation, copy the snippet from the Share dialog. I
   width="100%" height="560" style="border:0;border-radius:12px"
   loading="lazy" title="My design — Stampede"></iframe>
 ```
+
+On a light page, add `&theme=light` after `embed=1` to match it. The same `?theme=light` or `?theme=dark`
+works on any link, without changing the visitor's saved choice.
 
 ## ⌨️ Keyboard shortcuts
 

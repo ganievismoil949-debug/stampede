@@ -10,11 +10,11 @@ type Variant = 'primary' | 'secondary' | 'ghost' | 'danger' | 'success';
 
 const VARIANTS: Record<Variant, string> = {
   primary:
-    'bg-gradient-to-r from-cyan-500 via-violet-500 to-rose-500 text-white shadow-lg shadow-violet-900/30 hover:brightness-110 border border-white/10',
-  secondary: 'bg-white/[0.06] text-slate-100 border border-white/10 hover:bg-white/[0.1] hover:border-white/20',
-  ghost: 'text-slate-300 hover:bg-white/[0.07] hover:text-white border border-transparent',
-  danger: 'bg-rose-500/15 text-rose-200 border border-rose-500/30 hover:bg-rose-500/25',
-  success: 'bg-emerald-500/15 text-emerald-200 border border-emerald-500/30 hover:bg-emerald-500/25',
+    'bg-accent-solid text-on-accent border border-transparent shadow-sm hover:brightness-110',
+  secondary: 'bg-fg/[0.06] text-fg border border-fg/10 hover:bg-fg/[0.1] hover:border-fg/20',
+  ghost: 'text-fg-muted hover:bg-fg/[0.07] hover:text-fg border border-transparent',
+  danger: 'bg-bad/15 text-bad border border-bad/30 hover:bg-bad/25',
+  success: 'bg-ok/15 text-ok border border-ok/30 hover:bg-ok/25',
 };
 
 export function Button({
@@ -29,7 +29,7 @@ export function Button({
       type="button"
       className={cx(
         'inline-flex items-center justify-center gap-1.5 rounded-lg font-medium transition-all select-none',
-        'disabled:pointer-events-none disabled:opacity-40 focus-visible:outline-2 focus-visible:outline-cyan-400',
+        'disabled:pointer-events-none disabled:opacity-40 focus-visible:outline-2 focus-visible:outline-accent',
         size === 'sm' && 'h-7 px-2.5 text-xs',
         size === 'md' && 'h-8 px-3 text-[13px]',
         size === 'lg' && 'h-11 px-5 text-sm',
@@ -57,10 +57,10 @@ export function IconButton({
       aria-label={label}
       className={cx(
         'inline-flex h-8 w-8 items-center justify-center rounded-lg border transition-colors',
-        'disabled:pointer-events-none disabled:opacity-40 focus-visible:outline-2 focus-visible:outline-cyan-400',
+        'disabled:pointer-events-none disabled:opacity-40 focus-visible:outline-2 focus-visible:outline-accent',
         active
-          ? 'border-cyan-400/40 bg-cyan-400/15 text-cyan-200'
-          : 'border-transparent text-slate-300 hover:border-white/10 hover:bg-white/[0.07] hover:text-white',
+          ? 'border-accent/40 bg-accent/15 text-accent'
+          : 'border-transparent text-fg-muted hover:border-fg/10 hover:bg-fg/[0.07] hover:text-fg',
         className,
       )}
       {...rest}
@@ -72,23 +72,25 @@ export function IconButton({
 
 export function Kbd({ children }: { children: ReactNode }) {
   return (
-    <kbd className="inline-flex min-w-5 items-center justify-center rounded border border-white/15 bg-white/[0.06] px-1 font-mono text-[10px] text-slate-300">
+    <kbd className="inline-flex min-w-5 items-center justify-center rounded border border-fg/15 bg-fg/[0.06] px-1 font-mono text-[10px] text-fg-muted">
       {children}
     </kbd>
   );
 }
 
-export function Badge({ children, tone = 'slate', className }: { children: ReactNode; tone?: string; className?: string }) {
-  const tones: Record<string, string> = {
-    slate: 'bg-white/[0.06] text-slate-300 border-white/10',
-    cyan: 'bg-cyan-400/10 text-cyan-200 border-cyan-400/25',
-    violet: 'bg-violet-400/10 text-violet-200 border-violet-400/25',
-    emerald: 'bg-emerald-400/10 text-emerald-200 border-emerald-400/25',
-    amber: 'bg-amber-400/10 text-amber-200 border-amber-400/25',
-    rose: 'bg-rose-400/10 text-rose-200 border-rose-400/25',
-  };
+export type Tone = 'neutral' | 'accent' | 'ok' | 'warn' | 'bad';
+
+const TONES: Record<Tone, string> = {
+  neutral: 'bg-fg/[0.06] text-fg-muted border-fg/10',
+  accent: 'bg-accent/10 text-accent border-accent/25',
+  ok: 'bg-ok/10 text-ok border-ok/25',
+  warn: 'bg-warn/10 text-warn border-warn/25',
+  bad: 'bg-bad/10 text-bad border-bad/25',
+};
+
+export function Badge({ children, tone = 'neutral', className }: { children: ReactNode; tone?: Tone; className?: string }) {
   return (
-    <span className={cx('inline-flex items-center gap-1 rounded-md border px-1.5 py-0.5 text-[10.5px] font-medium', tones[tone] ?? tones.slate, className)}>
+    <span className={cx('inline-flex items-center gap-1 rounded-md border px-1.5 py-0.5 text-[10.5px] font-medium', TONES[tone], className)}>
       {children}
     </span>
   );
@@ -122,18 +124,18 @@ export function Modal({
   if (!open) return null;
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4" role="dialog" aria-modal="true">
-      <div className="anim-fade absolute inset-0 bg-[#03050a]/75 backdrop-blur-sm" onClick={onClose} />
+      <div className="anim-fade absolute inset-0 bg-backdrop backdrop-blur-[2px]" onClick={onClose} />
       <div
         className={cx(
-          'anim-pop relative flex max-h-[90vh] w-full flex-col overflow-hidden rounded-2xl border border-white/10 bg-panel shadow-2xl shadow-black/60',
+          'anim-pop relative flex max-h-[90vh] w-full flex-col overflow-hidden rounded-2xl border border-fg/10 bg-panel shadow-pop',
           width,
         )}
       >
         {(title || subtitle) && (
-          <div className="flex items-start gap-3 border-b border-white/[0.07] px-6 pb-4 pt-5">
+          <div className="flex items-start gap-3 border-b border-fg/[0.07] px-6 pb-4 pt-5">
             <div className="min-w-0 flex-1">
-              {title && <h2 className="text-lg font-semibold tracking-tight text-white">{title}</h2>}
-              {subtitle && <p className="mt-1 text-sm text-slate-400">{subtitle}</p>}
+              {title && <h2 className="text-lg font-semibold tracking-tight text-fg">{title}</h2>}
+              {subtitle && <p className="mt-1 text-sm text-fg-subtle">{subtitle}</p>}
             </div>
             <IconButton label="Close" onClick={onClose} className="-mr-2 -mt-1">
               <X size={16} />
@@ -141,7 +143,7 @@ export function Modal({
           </div>
         )}
         <div className="min-h-0 flex-1 overflow-y-auto">{children}</div>
-        {footer && <div className="flex items-center justify-end gap-2 border-t border-white/[0.07] px-6 py-3">{footer}</div>}
+        {footer && <div className="flex items-center justify-end gap-2 border-t border-fg/[0.07] px-6 py-3">{footer}</div>}
       </div>
     </div>
   );
@@ -169,7 +171,7 @@ export function Tabs<T extends string>({
           onClick={() => onChange(t.value)}
           className={cx(
             'inline-flex h-7 items-center gap-1.5 rounded-md px-2.5 text-xs font-medium transition-colors',
-            value === t.value ? 'bg-white/[0.1] text-white' : 'text-slate-400 hover:bg-white/[0.05] hover:text-slate-200',
+            value === t.value ? 'bg-fg/[0.1] text-fg' : 'text-fg-subtle hover:bg-fg/[0.05] hover:text-fg',
           )}
         >
           {t.label}
@@ -191,7 +193,7 @@ export function Toggle({ checked, onChange, disabled, label }: { checked: boolea
       onClick={() => onChange(!checked)}
       className={cx(
         'relative inline-flex h-5 w-9 shrink-0 items-center rounded-full border transition-colors disabled:opacity-40',
-        checked ? 'border-cyan-300/40 bg-cyan-400/70' : 'border-white/15 bg-white/10',
+        checked ? 'border-transparent bg-accent-solid' : 'border-fg/15 bg-fg/10',
       )}
     >
       <span className={cx('inline-block h-3.5 w-3.5 rounded-full bg-white shadow transition-transform', checked ? 'translate-x-[18px]' : 'translate-x-[2px]')} />
@@ -290,12 +292,12 @@ export function NumberField({
     if (v !== value) onCommit(v);
   };
   return (
-    <div className={cx('flex h-7 items-center rounded-md border border-white/10 bg-black/30 focus-within:border-cyan-400/50', className)}>
-      {prefix && <span className="pl-2 font-mono text-[11px] text-slate-500">{prefix}</span>}
+    <div className={cx('flex h-7 items-center rounded-md border border-fg/10 bg-inset focus-within:border-accent/50', className)}>
+      {prefix && <span className="pl-2 font-mono text-[11px] text-fg-subtle">{prefix}</span>}
       <input
         id={id}
         aria-label={label}
-        className="w-full min-w-0 bg-transparent px-2 text-right font-mono text-xs text-slate-100 outline-none disabled:opacity-50"
+        className="w-full min-w-0 bg-transparent px-2 text-right font-mono text-xs text-fg outline-none disabled:opacity-50"
         value={text}
         disabled={disabled}
         inputMode="decimal"
@@ -314,7 +316,7 @@ export function NumberField({
           e.stopPropagation();
         }}
       />
-      {suffix && <span className="pr-2 text-[10px] text-slate-500">{suffix}</span>}
+      {suffix && <span className="pr-2 text-[10px] text-fg-subtle">{suffix}</span>}
     </div>
   );
 }
@@ -335,13 +337,13 @@ export function Select<T extends string>({
   return (
     <select
       aria-label={label}
-      className="h-7 w-full rounded-md border border-white/10 bg-black/30 px-2 text-xs text-slate-100 outline-none focus:border-cyan-400/50 disabled:opacity-50"
+      className="h-7 w-full rounded-md border border-fg/10 bg-inset px-2 text-xs text-fg outline-none focus:border-accent/50 disabled:opacity-50"
       value={value}
       disabled={disabled}
       onChange={(e) => onChange(e.target.value as T)}
     >
       {options.map((o) => (
-        <option key={o.value} value={o.value} className="bg-slate-900">
+        <option key={o.value} value={o.value} className="bg-raised">
           {o.label}
         </option>
       ))}
@@ -353,7 +355,7 @@ export function Stars({ count, size = 14, className }: { count: number; size?: n
   return (
     <span className={cx('inline-flex items-center gap-0.5', className)} aria-label={`${count} of 3 stars`}>
       {[0, 1, 2].map((i) => (
-        <svg key={i} width={size} height={size} viewBox="0 0 24 24" className={i < count ? 'text-amber-300 drop-shadow-[0_0_6px_rgba(252,211,77,0.5)]' : 'text-white/15'}>
+        <svg key={i} width={size} height={size} viewBox="0 0 24 24" className={i < count ? 'text-star' : 'text-fg/15'}>
           <path
             fill="currentColor"
             d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z"

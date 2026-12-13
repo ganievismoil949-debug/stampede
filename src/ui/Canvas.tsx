@@ -26,11 +26,11 @@ const edgeTypes = { flow: FlowEdge };
 
 
 const STATUS_COLORS: Record<string, string> = {
-  idle: '#475569',
-  ok: '#34d399',
-  warn: '#fbbf24',
-  hot: '#fb7185',
-  down: '#ef4444',
+  idle: 'var(--fg-faint)',
+  ok: 'var(--fg-faint)',
+  warn: 'var(--warn)',
+  hot: 'var(--bad)',
+  down: 'var(--bad)',
 };
 
 export function Canvas({ readOnly = false }: { readOnly?: boolean }) {
@@ -79,7 +79,7 @@ export function Canvas({ readOnly = false }: { readOnly?: boolean }) {
         onEdgesChange={onEdgesChange}
         onConnect={onConnect}
         onNodeDragStart={(_, node) => useDesign.getState().checkpoint(`drag:${node.id}`)}
-        forceColorMode="dark"
+
         fitView
         fitViewOptions={FIT_OPTIONS}
         minZoom={0.15}
@@ -92,9 +92,9 @@ export function Canvas({ readOnly = false }: { readOnly?: boolean }) {
         nodesDraggable={!readOnly}
         elementsSelectable
         defaultEdgeOptions={{ type: 'flow' }}
-        connectionLineStyle={{ stroke: '#38bdf8', strokeWidth: 2, strokeDasharray: '6 4' }}
+        connectionLineStyle={{ stroke: 'var(--accent-solid)', strokeWidth: 2, strokeDasharray: '6 4' }}
       >
-        <Background variant={BackgroundVariant.Dots} gap={24} size={1.3} color="rgba(148,163,184,0.16)" />
+        <Background variant={BackgroundVariant.Dots} gap={24} size={1.3} />
         <Controls position="bottom-left" showInteractive={false} className="stampede-controls" />
         <MiniMapLive />
       </ReactFlow>
@@ -112,7 +112,7 @@ function MiniMapLive() {
       zoomable
       className="stampede-minimap"
       style={{ width: 168, height: 104 }}
-      maskColor="rgba(5, 8, 16, 0.72)"
+
       nodeBorderRadius={8}
       nodeColor={(n) => STATUS_COLORS[snapshot?.nodes[n.id]?.status ?? 'idle']}
       nodeStrokeWidth={0}
@@ -124,13 +124,13 @@ function EmptyState() {
   const openModal = useApp((s) => s.openModal);
   return (
     <div className="pointer-events-none absolute inset-0 flex items-center justify-center">
-      <div className="pointer-events-auto max-w-sm rounded-2xl border border-dashed border-white/15 bg-panel/80 p-6 text-center backdrop-blur">
-        <MousePointerClick className="mx-auto mb-3 text-cyan-300" size={28} />
-        <h3 className="font-semibold text-white">An empty canvas</h3>
-        <p className="mt-1.5 text-sm text-slate-400">
+      <div className="pointer-events-auto max-w-sm rounded-2xl border border-dashed border-fg/15 bg-panel/80 p-6 text-center backdrop-blur">
+        <MousePointerClick className="mx-auto mb-3 text-accent" size={28} />
+        <h3 className="font-semibold text-fg">An empty canvas</h3>
+        <p className="mt-1.5 text-sm text-fg-subtle">
           Drag components from the left panel, then connect them: from the dot on the right of one box to the dot on the left of another.
         </p>
-        <button type="button" onClick={() => openModal('templates')} className="mt-4 text-sm font-medium text-cyan-300 hover:text-cyan-200">
+        <button type="button" onClick={() => openModal('templates')} className="mt-4 text-sm font-medium text-accent hover:underline">
           …or start from a template →
         </button>
       </div>

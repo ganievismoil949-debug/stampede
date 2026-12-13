@@ -31,12 +31,12 @@ export function HelpModal() {
     <Modal open onClose={close} width="max-w-3xl" title="How Stampede works" subtitle="Shortcuts, and the model behind the numbers.">
       <div className="grid gap-6 px-6 py-5 md:grid-cols-[240px_1fr]">
         <div>
-          <div className="mb-2 flex items-center gap-1.5 text-[10.5px] font-semibold uppercase tracking-[0.12em] text-slate-500">
+          <div className="mb-2 flex items-center gap-1.5 text-[10.5px] font-semibold uppercase tracking-[0.12em] text-fg-subtle">
             <Keyboard size={13} /> Shortcuts
           </div>
           <ul className="space-y-1.5">
             {SHORTCUTS.map(([keys, what]) => (
-              <li key={what} className="flex items-center justify-between gap-2 text-[12.5px] text-slate-300">
+              <li key={what} className="flex items-center justify-between gap-2 text-[12.5px] text-fg-muted">
                 <span>{what}</span>
                 <span className="flex shrink-0 gap-0.5">
                   {keys.map((k) => (
@@ -46,20 +46,20 @@ export function HelpModal() {
               </li>
             ))}
           </ul>
-          <div className="mt-5 rounded-lg border border-white/[0.07] bg-black/20 p-3 text-[12px] leading-snug text-slate-400">
-            <b className="text-slate-200">Reading the canvas.</b> Dots on a connection are requests; red dots are failures. A box glows amber when busy and
-            red when overloaded. The <span className="text-rose-300">Bottleneck</span> ribbon marks the busiest component.
+          <div className="mt-5 rounded-lg border border-fg/[0.07] bg-inset p-3 text-[12px] leading-snug text-fg-subtle">
+            <b className="text-fg">Reading the canvas.</b> Dots on a connection are requests; red dots are failures. A box turns amber when busy and
+            red when overloaded. The <span className="text-bad">Bottleneck</span> ribbon marks the busiest component.
           </div>
         </div>
         <div>
-          <div className="mb-2 flex items-center gap-1.5 text-[10.5px] font-semibold uppercase tracking-[0.12em] text-slate-500">
+          <div className="mb-2 flex items-center gap-1.5 text-[10.5px] font-semibold uppercase tracking-[0.12em] text-fg-subtle">
             <BookOpen size={13} /> The model
           </div>
           <dl className="space-y-3">
             {MODEL.map(([t, d]) => (
               <div key={t}>
-                <dt className="text-[13px] font-semibold text-white">{t}</dt>
-                <dd className="mt-0.5 text-[12.5px] leading-relaxed text-slate-400">{d}</dd>
+                <dt className="text-[13px] font-semibold text-fg">{t}</dt>
+                <dd className="mt-0.5 text-[12.5px] leading-relaxed text-fg-subtle">{d}</dd>
               </div>
             ))}
           </dl>
@@ -67,7 +67,7 @@ export function HelpModal() {
             href={REPO_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="mt-5 inline-flex items-center gap-1.5 text-[12.5px] font-medium text-cyan-300 hover:text-cyan-200"
+            className="mt-5 inline-flex items-center gap-1.5 text-[12.5px] font-medium text-accent hover:text-accent"
           >
             <GitBranch size={14} /> Source code, docs and issues
           </a>

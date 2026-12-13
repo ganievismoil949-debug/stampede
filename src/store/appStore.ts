@@ -2,6 +2,7 @@
 import { create } from 'zustand';
 import type { ChallengeResult } from '../content/challenges';
 import { load, save } from '../lib/storage';
+import { type Theme, applyTheme, initialTheme } from '../lib/theme';
 
 export type Modal = 'welcome' | 'challenges' | 'templates' | 'stress' | 'result' | 'shortcuts' | 'share' | 'brief' | null;
 export type DockTab = 'charts' | 'events' | 'traces' | 'review';
@@ -32,6 +33,7 @@ interface AppState {
   embed: boolean;
   /** Components panel shown as a narrow icon rail. */
   paletteCollapsed: boolean;
+  theme: Theme;
 
   openModal: (m: Modal) => void;
   closeModal: () => void;
@@ -41,6 +43,7 @@ interface AppState {
   dismissToast: (id: number) => void;
   recordStars: (challengeId: string, stars: number) => void;
   togglePalette: () => void;
+  toggleTheme: () => void;
 }
 
 let toastSeq = 0;
@@ -57,6 +60,7 @@ export const useApp = create<AppState>()((set, get) => ({
   progress: load<Record<string, number>>('progress', {}),
   embed: false,
   paletteCollapsed: load<boolean>('paletteCollapsed', typeof window !== 'undefined' && window.innerWidth < 1600),
+  theme: initialTheme(),
 
   openModal: (modal) => set({ modal }),
   closeModal: () => set({ modal: null }),
@@ -79,5 +83,11 @@ export const useApp = create<AppState>()((set, get) => ({
     const paletteCollapsed = !get().paletteCollapsed;
     save('paletteCollapsed', paletteCollapsed);
     set({ paletteCollapsed });
+  },
+  toggleTheme: () => {
+    const theme: Theme = get().theme === 'dark' ? 'light' : 'dark';
+    save('theme', theme);
+    applyTheme(theme);
+    set({ theme });
   },
 }));

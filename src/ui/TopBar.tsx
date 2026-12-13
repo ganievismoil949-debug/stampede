@@ -6,12 +6,14 @@ import {
   Flame,
   Gauge,
   LayoutTemplate,
+  Moon,
   Pause,
   Play,
   Redo2,
   RotateCcw,
   Share2,
   Square,
+  Sun,
   Trophy,
   Undo2,
 } from 'lucide-react';
@@ -34,20 +36,20 @@ export function TopBar() {
   const { undo, redo } = useDesign.getState();
 
   return (
-    <header className="relative z-20 flex h-14 shrink-0 items-center gap-2.5 overflow-hidden border-b border-white/[0.07] bg-panel/95 px-3 backdrop-blur">
+    <header className="relative z-20 flex h-14 shrink-0 items-center gap-2.5 overflow-hidden border-b border-fg/[0.07] bg-panel/95 px-3 backdrop-blur">
       <div className="flex shrink-0 items-center gap-2.5 pr-1">
         <Logo />
         <div className="hidden leading-none xl:block">
-          <div className="text-[15px] font-bold tracking-tight text-white">Stampede</div>
-          <div className="mt-0.5 hidden whitespace-nowrap text-[10px] text-slate-500 2xl:block">system design simulator</div>
+          <div className="text-[15px] font-bold tracking-tight text-fg">Stampede</div>
+          <div className="mt-0.5 hidden whitespace-nowrap text-[10px] text-fg-subtle 2xl:block">system design simulator</div>
         </div>
       </div>
 
-      <div className="flex shrink-0 rounded-lg border border-white/10 bg-black/30 p-0.5">
+      <div className="flex shrink-0 rounded-lg border border-fg/10 bg-inset p-0.5">
         <button
           type="button"
           onClick={() => mode !== 'sandbox' && controller.openSandbox()}
-          className={cx('h-7 rounded-md px-3 text-xs font-medium transition-colors', mode === 'sandbox' ? 'bg-white/[0.12] text-white' : 'text-slate-400 hover:text-white')}
+          className={cx('h-7 rounded-md px-3 text-xs font-medium transition-colors', mode === 'sandbox' ? 'bg-fg/[0.12] text-fg' : 'text-fg-subtle hover:text-fg')}
         >
           Sandbox
         </button>
@@ -56,20 +58,20 @@ export function TopBar() {
           onClick={() => openModal('challenges')}
           className={cx(
             'inline-flex h-7 items-center gap-1.5 rounded-md px-3 text-xs font-medium transition-colors',
-            mode === 'challenge' ? 'bg-white/[0.12] text-white' : 'text-slate-400 hover:text-white',
+            mode === 'challenge' ? 'bg-fg/[0.12] text-fg' : 'text-fg-subtle hover:text-fg',
           )}
         >
           <Trophy size={13} /> Challenges
         </button>
       </div>
 
-      <div className="h-6 w-px shrink-0 bg-white/10" />
+      <div className="h-6 w-px shrink-0 bg-fg/10" />
       <div className="shrink-0">{mode === 'sandbox' ? <SandboxControls /> : <ChallengeControls />}</div>
 
       <div className="min-w-0 flex-1">
         <Kpis />
       </div>
-      <div className="h-6 w-px shrink-0 bg-white/10" />
+      <div className="h-6 w-px shrink-0 bg-fg/10" />
 
       <div className="flex shrink-0 items-center">
         <IconButton label="Undo (Ctrl+Z)" onClick={undo} disabled={!canUndo}>
@@ -91,6 +93,7 @@ export function TopBar() {
         <IconButton label="Share, export & import" onClick={() => openModal('share')}>
           <Share2 size={16} />
         </IconButton>
+        <ThemeToggle />
         <IconButton label="Keyboard shortcuts & help (?)" onClick={() => openModal('shortcuts')}>
           <CircleQuestionMark size={16} />
         </IconButton>
@@ -109,6 +112,16 @@ function PlayButton() {
   );
 }
 
+function ThemeToggle() {
+  const theme = useApp((s) => s.theme);
+  const toggle = useApp((s) => s.toggleTheme);
+  return (
+    <IconButton label={theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'} onClick={toggle}>
+      {theme === 'dark' ? <Sun size={16} /> : <Moon size={16} />}
+    </IconButton>
+  );
+}
+
 function SpeedPicker() {
   const speed = useSim((s) => s.speed);
   return (
@@ -117,10 +130,10 @@ function SpeedPicker() {
       title="Simulation speed"
       value={speed}
       onChange={(e) => controller.setSpeed(Number(e.target.value))}
-      className="h-8 rounded-lg border border-white/10 bg-black/30 px-1.5 font-mono text-xs text-slate-200 outline-none hover:border-white/20"
+      className="h-8 rounded-lg border border-fg/10 bg-inset px-1.5 font-mono text-xs text-fg outline-none hover:border-fg/20"
     >
       {SPEEDS.map((s) => (
-        <option key={s} value={s} className="bg-slate-900">
+        <option key={s} value={s} className="bg-raised">
           {s}×
         </option>
       ))}
@@ -138,24 +151,24 @@ function SandboxControls() {
         <RotateCcw size={15} />
       </IconButton>
       <SpeedPicker />
-      <span className="w-10 font-mono text-[11px] tabular-nums text-slate-500" title="Simulated time">
+      <span className="w-10 font-mono text-[11px] tabular-nums text-fg-subtle" title="Simulated time">
         {fmtClock(t)}
       </span>
-      <div className="ml-1 flex items-center gap-2 rounded-lg border border-white/10 bg-black/25 px-2.5 py-1" title="Global traffic multiplier">
-        <span className="text-[10.5px] font-semibold uppercase tracking-wider text-slate-500">Load</span>
+      <div className="ml-1 flex items-center gap-2 rounded-lg border border-fg/10 bg-inset px-2.5 py-1" title="Global traffic multiplier">
+        <span className="text-[10.5px] font-semibold uppercase tracking-wider text-fg-subtle">Load</span>
         <div className="w-24">
           <Slider value={load} min={0.1} max={50} log onChange={(v) => controller.setLoad(v)} label="Traffic multiplier" />
         </div>
         <button
           type="button"
           onClick={() => controller.setLoad(1)}
-          className={cx('w-12 text-right font-mono text-xs tabular-nums', load > 1.01 ? 'text-amber-300' : load < 0.99 ? 'text-sky-300' : 'text-slate-200')}
+          className={cx('w-12 text-right font-mono text-xs tabular-nums', load > 1.01 ? 'text-warn' : load < 0.99 ? 'text-accent' : 'text-fg')}
           title="Reset to ×1"
         >
           ×{load < 10 ? +load.toFixed(2) : Math.round(load)}
         </button>
       </div>
-      <Button variant="danger" size="md" onClick={() => controller.spike(3, 20)} title="Triple the traffic for 20 seconds">
+      <Button variant="secondary" size="md" onClick={() => controller.spike(3, 20)} title="Triple the traffic for 20 seconds">
         <Flame size={14} /> Spike
       </Button>
     </div>
@@ -178,12 +191,12 @@ function ChallengeControls() {
   return (
     <div className="flex items-center gap-2.5">
       <button type="button" onClick={() => openModal('brief')} className="group flex items-center gap-2 text-left" title="Show the brief">
-        <span className="flex h-7 w-7 items-center justify-center rounded-md bg-violet-500/20 font-mono text-xs font-semibold text-violet-200">{idx + 1}</span>
+        <span className="flex h-7 w-7 items-center justify-center rounded-md bg-accent/20 font-mono text-xs font-semibold text-accent">{idx + 1}</span>
         <span className="leading-tight">
-          <span className="block max-w-[180px] truncate text-[13px] font-semibold text-white group-hover:text-cyan-200">{ch.title}</span>
+          <span className="block max-w-[180px] truncate text-[13px] font-semibold text-fg group-hover:text-accent">{ch.title}</span>
           <Stars count={stars} size={11} />
         </span>
-        <BookOpen size={13} className="text-slate-500 group-hover:text-slate-300" />
+        <BookOpen size={13} className="text-fg-subtle group-hover:text-fg-muted" />
       </button>
       {testing ? (
         <Button variant="secondary" onClick={() => controller.toggle()} className="w-[104px]">
@@ -202,17 +215,17 @@ function ChallengeControls() {
       )}
       <SpeedPicker />
       <div className="w-36">
-        <div className="mb-0.5 flex justify-between font-mono text-[10px] text-slate-500">
+        <div className="mb-0.5 flex justify-between font-mono text-[10px] text-fg-subtle">
           <span>{fmtClock(testing || run.status === 'done' ? t : 0)}</span>
           <span>{fmtClock(ch.duration)}</span>
         </div>
-        <div className="relative h-1.5 overflow-hidden rounded-full bg-white/[0.08]">
-          <div className="absolute inset-y-0 left-0 bg-gradient-to-r from-cyan-400 to-violet-400" style={{ width: `${progress * 100}%` }} />
-          <div className="absolute inset-y-0 w-px bg-white/40" style={{ left: `${(ch.warmup / ch.duration) * 100}%` }} title="Scoring starts" />
+        <div className="relative h-1.5 overflow-hidden rounded-full bg-fg/[0.08]">
+          <div className="absolute inset-y-0 left-0 bg-accent-solid" style={{ width: `${progress * 100}%` }} />
+          <div className="absolute inset-y-0 w-px bg-fg/40" style={{ left: `${(ch.warmup / ch.duration) * 100}%` }} title="Scoring starts" />
           {ch.events
             .filter((e) => e.type !== 'message')
             .map((e, i) => (
-              <div key={i} className="absolute inset-y-0 w-[3px] -translate-x-1/2 bg-rose-400" style={{ left: `${(e.at / ch.duration) * 100}%` }} />
+              <div key={i} className="absolute inset-y-0 w-[3px] -translate-x-1/2 bg-bad" style={{ left: `${(e.at / ch.duration) * 100}%` }} />
             ))}
         </div>
       </div>
@@ -232,7 +245,7 @@ function Kpis() {
     // second line, so on narrow screens the leftmost KPIs drop out whole instead of being cut.
     <div className="flex h-10 flex-row-reverse flex-wrap content-start items-center gap-x-1 gap-y-4 overflow-hidden">
       <Kpi label="Cost" value={v ? `${fmtMoney(g.costPerMonth)}/mo` : '—'} />
-      <Kpi label="Errors" value={v ? fmtPct(g.errorRate) : '—'} tone={v && g.errorRate > 0.01 ? 'bad' : v ? 'good' : undefined} />
+      <Kpi label="Errors" value={v ? fmtPct(g.errorRate) : '—'} tone={v && g.errorRate > 0.01 ? 'bad' : undefined} />
       <Kpi label="p99" value={v ? fmtMs(g.p99) : '—'} tone={v && g.p99 > 1000 ? 'warn' : undefined} />
       <Kpi label="p50" value={v ? fmtMs(g.p50) : '—'} />
       <Kpi label="Served" hint="Successful requests per second (throughput)" value={v ? fmtRate(g.okRps) : '—'} />
@@ -243,11 +256,11 @@ function Kpis() {
 function Kpi({ label, value, tone, hint }: { label: string; value: string; tone?: 'good' | 'bad' | 'warn'; hint?: string }) {
   return (
     <div className="min-w-[64px] shrink-0 rounded-lg px-1.5 py-1" title={hint}>
-      <div className="text-[9.5px] font-semibold uppercase tracking-wider text-slate-500">{label}</div>
+      <div className="text-[9.5px] font-semibold uppercase tracking-wider text-fg-subtle">{label}</div>
       <div
         className={cx(
           'font-mono text-[13px] tabular-nums leading-tight',
-          tone === 'bad' ? 'text-rose-300' : tone === 'warn' ? 'text-amber-300' : tone === 'good' ? 'text-emerald-300' : 'text-slate-100',
+          tone === 'bad' ? 'text-bad' : tone === 'warn' ? 'text-warn' : tone === 'good' ? 'text-ok' : 'text-fg',
         )}
       >
         {value}

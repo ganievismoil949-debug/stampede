@@ -9,7 +9,7 @@ export async function exportPng(bounds: Rect, fileName: string): Promise<void> {
   const height = Math.min(1600, Math.max(675, Math.round(bounds.height * 1.25 + 160)));
   const vp = getViewportForBounds(bounds, width, height, 0.2, 2, '6%');
   const url = await toPng(viewport, {
-    backgroundColor: '#0a0d16',
+    backgroundColor: getComputedStyle(document.documentElement).getPropertyValue('--canvas').trim() || '#111113',
     width,
     height,
     pixelRatio: 2,

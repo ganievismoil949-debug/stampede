@@ -79,34 +79,30 @@ export const SystemNode = memo(function SystemNode({ id, data, selected }: NodeP
   return (
     <div
       className={cx('stampede-node group', `status-${status}`, selected && 'is-selected')}
-      style={{ ['--accent' as string]: def.accent }}
       title={showLive ? stats.insight : def.tagline}
     >
       {def.hasInput && <Handle type="target" position={Position.Left} className="stampede-handle" />}
       {isBottleneck && (
-        <div className="absolute -top-2.5 right-3 z-10 inline-flex items-center gap-1 rounded-full border border-rose-400/40 bg-rose-500/90 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-white shadow-lg shadow-rose-900/50">
+        <div className="absolute -top-2.5 right-3 z-10 inline-flex items-center gap-1 rounded-full bg-bad-solid px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-white shadow-sm">
           <Flame size={11} /> Bottleneck
         </div>
       )}
       <div className="flex items-center gap-2.5">
-        <div
-          className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border"
-          style={{ background: `color-mix(in oklab, ${def.accent} 16%, transparent)`, borderColor: `color-mix(in oklab, ${def.accent} 35%, transparent)`, color: def.accent }}
-        >
+        <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-line bg-fg/[0.05] text-fg-muted">
           <Icon size={18} strokeWidth={2} />
         </div>
         <div className="min-w-0 flex-1">
           <div className="flex items-center gap-1">
-            <span className="truncate text-[14px] font-semibold leading-tight text-white">{data.label}</span>
-            {data.locked && <Lock size={11} className="shrink-0 text-slate-500" aria-label="Locked" />}
+            <span className="truncate text-[14px] font-semibold leading-tight text-fg">{data.label}</span>
+            {data.locked && <Lock size={11} className="shrink-0 text-fg-subtle" aria-label="Locked" />}
           </div>
-          <div className="truncate text-[11.5px] leading-tight text-slate-400">{def.name}</div>
+          <div className="truncate text-[11.5px] leading-tight text-fg-subtle">{def.name}</div>
         </div>
         <div className="flex items-center gap-1">
-          {stats?.slowed && <Snail size={13} className="text-amber-300" aria-label="Slowed" />}
-          {stats?.injectedErrors && <Bug size={13} className="text-rose-300" aria-label="Injecting errors" />}
+          {stats?.slowed && <Snail size={13} className="text-warn" aria-label="Slowed" />}
+          {stats?.injectedErrors && <Bug size={13} className="text-bad" aria-label="Injecting errors" />}
           {status === 'down' ? (
-            <Skull size={14} className="text-rose-400" aria-label="Down" />
+            <Skull size={14} className="text-bad" aria-label="Down" />
           ) : (
             <span className={cx('status-dot', `dot-${status}`)} title={STATUS_LABEL[status]} />
           )}
@@ -117,10 +113,10 @@ export const SystemNode = memo(function SystemNode({ id, data, selected }: NodeP
         <div className="mt-2.5 space-y-2">
           {data.kind !== 'client' && data.kind !== 'queue' && (
             <div className="flex items-center gap-2">
-              <div className="h-1.5 flex-1 overflow-hidden rounded-full bg-white/[0.07]">
+              <div className="h-1.5 flex-1 overflow-hidden rounded-full bg-fg/[0.07]">
                 <div className={cx('h-full rounded-full transition-[width] duration-300', `bar-${status}`)} style={{ width: `${Math.min(100, util * 100)}%` }} />
               </div>
-              <span className={cx('w-10 text-right font-mono text-[11px] tabular-nums', util > 1 ? 'text-rose-300' : 'text-slate-300')}>
+              <span className={cx('w-10 text-right font-mono text-[11px] tabular-nums', util > 1 ? 'text-bad' : 'text-fg-muted')}>
                 {util >= 10 ? '>999%' : `${Math.round(util * 100)}%`}
               </span>
             </div>
@@ -137,7 +133,7 @@ export const SystemNode = memo(function SystemNode({ id, data, selected }: NodeP
           {liveChips(data.kind, stats, def.scalable).length > 0 && (
             <div className="flex flex-wrap gap-1">
               {liveChips(data.kind, stats, def.scalable).map((c) => (
-                <span key={c} className="rounded bg-white/[0.06] px-1.5 py-px font-mono text-[10.5px] text-slate-300">
+                <span key={c} className="rounded bg-fg/[0.06] px-1.5 py-px font-mono text-[10.5px] text-fg-muted">
                   {c}
                 </span>
               ))}
@@ -147,7 +143,7 @@ export const SystemNode = memo(function SystemNode({ id, data, selected }: NodeP
       ) : (
         <div className="mt-2 flex flex-wrap gap-1">
           {summary(data.kind, p).map((c) => (
-            <span key={c} className="rounded bg-white/[0.05] px-1.5 py-px font-mono text-[10.5px] text-slate-400">
+            <span key={c} className="rounded bg-fg/[0.05] px-1.5 py-px font-mono text-[10.5px] text-fg-subtle">
               {c}
             </span>
           ))}
@@ -160,9 +156,9 @@ export const SystemNode = memo(function SystemNode({ id, data, selected }: NodeP
 
 function Metric({ label, value, bad }: { label: string; value: string; bad?: boolean }) {
   return (
-    <div className="rounded-md bg-black/25 px-1.5 py-1">
-      <div className="text-[9.5px] uppercase tracking-wider text-slate-500">{label}</div>
-      <div className={cx('truncate', bad ? 'text-rose-300' : 'text-slate-100')}>{value}</div>
+    <div className="rounded-md bg-inset px-1.5 py-1">
+      <div className="text-[9.5px] uppercase tracking-wider text-fg-subtle">{label}</div>
+      <div className={cx('truncate', bad ? 'text-bad' : 'text-fg')}>{value}</div>
     </div>
   );
 }

@@ -78,8 +78,8 @@ template uses legal connections and stays healthy at its normal traffic (error r
 
 ## Adding a component kind
 
-1. Describe it in [`src/engine/catalog.ts`](src/engine/catalog.ts): name, tagline, category, accent
-   colour, default parameters, editable parameters and its "Learn" docs.
+1. Describe it in [`src/engine/catalog.ts`](src/engine/catalog.ts): name, tagline, category,
+   default parameters, editable parameters and its "Learn" docs.
 2. Give it an icon in [`src/ui/icons.ts`](src/ui/icons.ts).
 3. Teach the simulator how it routes and fails, in [`src/engine/simulator.ts`](src/engine/simulator.ts).
 4. Add design-review rules for its classic mistakes in [`src/engine/review.ts`](src/engine/review.ts).
@@ -89,13 +89,17 @@ template uses legal connections and stays healthy at its normal traffic (error r
 
 - TypeScript in strict mode. Avoid `any`.
 - Keep UI text short, plain and in sentence case. Explain _why_, not only _what_.
+- Use the semantic colour tokens from [`src/index.css`](src/index.css), such as `bg-panel`,
+  `text-fg-muted`, `border-line`, `text-accent` and `text-bad`, never raw palette colours like
+  `text-rose-400`. That keeps the dark and light themes in step. Colour always means something:
+  one accent for actions, selection and traffic, and green, amber and red only for health.
 - Keep pull requests focused: one feature or fix per pull request.
 
 ## Pull request checklist
 
 - [ ] `npm run check` passes
 - [ ] New behaviour is covered by a test
-- [ ] UI changes include a screenshot or a short GIF in the pull request description
+- [ ] UI changes include a screenshot or a short GIF in the pull request description (both themes if colours changed)
 
 ## Be kind
 

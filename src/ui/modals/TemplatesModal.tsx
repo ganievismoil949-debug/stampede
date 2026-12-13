@@ -32,7 +32,7 @@ export function TemplatesModal() {
       width="max-w-5xl"
       title={
         <span className="flex items-center gap-2">
-          <LayoutTemplate size={18} className="text-cyan-300" /> Start from a template
+          <LayoutTemplate size={18} className="text-accent" /> Start from a template
         </span>
       }
       subtitle="Each one is a realistic, working architecture. Run it, push the load, then start breaking things."
@@ -43,13 +43,13 @@ export function TemplatesModal() {
             key={t.id}
             type="button"
             onClick={() => open(t.design)}
-            className="group flex flex-col rounded-xl border border-white/[0.08] bg-white/[0.02] p-3 text-left transition-colors hover:border-cyan-400/40 hover:bg-white/[0.04]"
+            className="group flex flex-col rounded-xl border border-fg/[0.08] bg-fg/[0.02] p-3 text-left transition-colors hover:border-accent/40 hover:bg-fg/[0.04]"
           >
-            <div className="mb-2.5 overflow-hidden rounded-lg border border-white/[0.06] bg-black/30">
+            <div className="mb-2.5 overflow-hidden rounded-lg border border-fg/[0.06] bg-inset">
               <DesignThumb design={t.design} className="h-28 w-full opacity-80 transition-opacity group-hover:opacity-100" />
             </div>
-            <div className="text-[14px] font-semibold text-white">{t.name}</div>
-            <p className="mt-1 text-[12px] leading-snug text-slate-400">{t.description}</p>
+            <div className="text-[14px] font-semibold text-fg">{t.name}</div>
+            <p className="mt-1 text-[12px] leading-snug text-fg-subtle">{t.description}</p>
             <div className="mt-auto flex flex-wrap gap-1 pt-2.5">
               {t.tags.map((tag) => (
                 <Badge key={tag}>{tag}</Badge>
@@ -60,13 +60,13 @@ export function TemplatesModal() {
         <button
           type="button"
           onClick={() => open(BLANK)}
-          className="group flex flex-col rounded-xl border border-dashed border-white/15 p-3 text-left transition-colors hover:border-white/30 hover:bg-white/[0.03]"
+          className="group flex flex-col rounded-xl border border-dashed border-fg/15 p-3 text-left transition-colors hover:border-fg/30 hover:bg-fg/[0.03]"
         >
-          <div className="mb-2.5 overflow-hidden rounded-lg bg-black/20">
+          <div className="mb-2.5 overflow-hidden rounded-lg bg-inset">
             <DesignThumb design={BLANK} className="h-28 w-full" />
           </div>
-          <div className="text-[14px] font-semibold text-white">Blank canvas</div>
-          <p className="mt-1 text-[12px] leading-snug text-slate-400">Start from nothing and build your own design.</p>
+          <div className="text-[14px] font-semibold text-fg">Blank canvas</div>
+          <p className="mt-1 text-[12px] leading-snug text-fg-subtle">Start from nothing and build your own design.</p>
         </button>
       </div>
     </Modal>

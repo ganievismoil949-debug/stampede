@@ -35,27 +35,27 @@ export const FlowEdge = memo(function FlowEdge(props: EdgeProps<AppEdge>) {
   const unhealthy = live && stats && !stats.healthy;
 
   const failing = failRate > 0.05 || partitioned || circuit === 'open';
-  const color = partitioned || unhealthy ? '#f43f5e' : failing ? '#fb7185' : fromQueue ? '#2dd4bf' : live && rps > 0 ? '#38bdf8' : '#64748b';
+  const color = partitioned || unhealthy || failing ? 'var(--bad)' : live && rps > 0 ? 'var(--edge-active)' : 'var(--edge)';
   const width = live && rps > 0 ? Math.min(5, 1.4 + Math.log10(rps + 1) * 0.7) : 1.4;
 
   const count = live && rps > 0.05 ? Math.max(1, Math.min(8, Math.round(Math.log10(rps + 1) * 1.9))) : 0;
   const red = failRate > 0.004 ? Math.max(1, Math.round(count * Math.min(1, failRate))) : 0;
   const dur = fromQueue ? 2.4 : 1.6;
 
-  const badges: { text: string; tone: string; title: string }[] = [];
-  if (p.filter !== 'all') badges.push({ text: p.filter === 'read' ? 'R' : 'W', tone: 'slate', title: `Carries ${p.filter}s only` });
-  if (p.calls > 1) badges.push({ text: `×${p.calls}`, tone: p.calls >= 5 ? 'amber' : 'slate', title: `${p.calls} calls per request` });
-  if (p.timeoutMs > 0 && srcKind !== 'client') badges.push({ text: `⏱ ${fmtMs(p.timeoutMs)}`, tone: 'slate', title: 'Timeout' });
-  if (p.retries > 0) badges.push({ text: `↻${p.retries}`, tone: p.retries >= 2 && !p.circuitBreaker ? 'amber' : 'slate', title: `${p.retries} retries` });
+  const badges: { text: string; tone: 'neutral' | 'warn' | 'bad'; title: string }[] = [];
+  if (p.filter !== 'all') badges.push({ text: p.filter === 'read' ? 'R' : 'W', tone: 'neutral', title: `Carries ${p.filter}s only` });
+  if (p.calls > 1) badges.push({ text: `×${p.calls}`, tone: p.calls >= 5 ? 'warn' : 'neutral', title: `${p.calls} calls per request` });
+  if (p.timeoutMs > 0 && srcKind !== 'client') badges.push({ text: `⏱ ${fmtMs(p.timeoutMs)}`, tone: 'neutral', title: 'Timeout' });
+  if (p.retries > 0) badges.push({ text: `↻${p.retries}`, tone: p.retries >= 2 && !p.circuitBreaker ? 'warn' : 'neutral', title: `${p.retries} retries` });
   if (p.circuitBreaker)
     badges.push({
       text: circuit === 'open' ? 'CB OPEN' : circuit === 'half-open' ? 'CB ½' : 'CB',
-      tone: circuit === 'open' ? 'rose' : circuit === 'half-open' ? 'amber' : 'emerald',
+      tone: circuit === 'open' ? 'bad' : circuit === 'half-open' ? 'warn' : 'neutral',
       title: `Circuit breaker: ${circuit}`,
     });
-  if (p.optional) badges.push({ text: 'opt', tone: 'slate', title: 'Optional: failures degrade, not fail, the caller' });
-  if (partitioned) badges.push({ text: '✂ partition', tone: 'rose', title: 'Network partition' });
-  if (unhealthy) badges.push({ text: 'unhealthy', tone: 'rose', title: 'Removed from rotation by health checks' });
+  if (p.optional) badges.push({ text: 'opt', tone: 'neutral', title: 'Optional: failures degrade, not fail, the caller' });
+  if (partitioned) badges.push({ text: '✂ partition', tone: 'bad', title: 'Network partition' });
+  if (unhealthy) badges.push({ text: 'unhealthy', tone: 'bad', title: 'Removed from rotation by health checks' });
 
   const showRate = live && rps > 0;
   const showLabel = showRate || badges.length > 0 || selected;
@@ -69,7 +69,7 @@ export const FlowEdge = memo(function FlowEdge(props: EdgeProps<AppEdge>) {
         style={{
           stroke: color,
           strokeWidth: selected ? width + 1 : width,
-          strokeOpacity: live ? 0.75 : 0.55,
+          strokeOpacity: failing || partitioned || unhealthy ? 0.8 : 1,
           strokeDasharray: partitioned ? '6 5' : fromQueue ? '2 5' : undefined,
           strokeLinecap: 'round',
         }}
@@ -77,7 +77,7 @@ export const FlowEdge = memo(function FlowEdge(props: EdgeProps<AppEdge>) {
       />
       <g ref={groupRef} className="pointer-events-none">
         {Array.from({ length: count }, (_, i) => (
-          <circle key={`${count}-${i}`} r={i < red ? 3 : 2.4} fill={i < red ? '#fb7185' : fromQueue ? '#5eead4' : '#bae6fd'} opacity={0.95}>
+          <circle key={`${count}-${i}`} r={i < red ? 3 : 2.4} style={{ fill: i < red ? 'var(--bad)' : 'var(--accent)' }} opacity={0.95}>
             <animateMotion dur={`${dur}s`} repeatCount="indefinite" begin={`${(-(i * dur) / count).toFixed(3)}s`} path={path} rotate="auto" />
           </circle>
         ))}
@@ -92,12 +92,12 @@ export const FlowEdge = memo(function FlowEdge(props: EdgeProps<AppEdge>) {
               <span
                 className={cx(
                   'rounded-md border px-1.5 py-px font-mono text-[10px] tabular-nums shadow-sm backdrop-blur',
-                  failRate > 0.01 ? 'border-rose-400/40 bg-rose-950/80 text-rose-200' : 'border-white/10 bg-[#0b1020]/85 text-slate-200',
+                  failRate > 0.01 ? 'border-bad/40 bg-panel text-bad' : 'border-line bg-panel/90 text-fg',
                 )}
               >
                 {fmtRate(rps)}
-                {failRate > 0.001 && <span className="ml-1 text-rose-300">{fmtPct(failRate, 0)} err</span>}
-                {stats && stats.amplification > 1.15 && <span className="ml-1 text-amber-300">×{stats.amplification.toFixed(1)}</span>}
+                {failRate > 0.001 && <span className="ml-1 text-bad">{fmtPct(failRate, 0)} err</span>}
+                {stats && stats.amplification > 1.15 && <span className="ml-1 text-warn">×{stats.amplification.toFixed(1)}</span>}
               </span>
             )}
             {badges.map((b) => (
@@ -106,10 +106,9 @@ export const FlowEdge = memo(function FlowEdge(props: EdgeProps<AppEdge>) {
                 title={b.title}
                 className={cx(
                   'rounded border px-1 py-px font-mono text-[9.5px] font-medium backdrop-blur',
-                  b.tone === 'rose' && 'border-rose-400/40 bg-rose-950/80 text-rose-200',
-                  b.tone === 'amber' && 'border-amber-400/40 bg-amber-950/80 text-amber-200',
-                  b.tone === 'emerald' && 'border-emerald-400/30 bg-emerald-950/80 text-emerald-200',
-                  b.tone === 'slate' && 'border-white/10 bg-[#0b1020]/85 text-slate-300',
+                  b.tone === 'bad' && 'border-bad/40 bg-panel text-bad',
+                  b.tone === 'warn' && 'border-warn/40 bg-panel text-warn',
+                  b.tone === 'neutral' && 'border-line bg-panel/90 text-fg-muted',
                 )}
               >
                 {b.text}

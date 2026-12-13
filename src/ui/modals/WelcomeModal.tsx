@@ -19,22 +19,22 @@ export function WelcomeModal() {
   return (
     <Modal open onClose={close} width="max-w-2xl">
       <div className="relative overflow-hidden px-8 pb-8 pt-10">
-        <div className="pointer-events-none absolute -top-24 left-1/2 h-64 w-[36rem] -translate-x-1/2 rounded-full bg-gradient-to-r from-cyan-500/25 via-violet-500/25 to-rose-500/25 blur-3xl" />
+
         <div className="relative text-center">
           <div className="mx-auto mb-4 w-fit">
             <Logo size={56} />
           </div>
-          <h1 className="bg-gradient-to-r from-cyan-200 via-violet-200 to-rose-200 bg-clip-text text-4xl font-bold tracking-tight text-transparent">Stampede</h1>
-          <p className="mx-auto mt-2 max-w-md text-[15px] leading-relaxed text-slate-300">
+          <h1 className="text-4xl font-bold tracking-tight text-fg">Stampede</h1>
+          <p className="mx-auto mt-2 max-w-md text-[15px] leading-relaxed text-fg-muted">
             Design distributed systems in your browser, then unleash a stampede of traffic and watch what breaks.
           </p>
         </div>
         <div className="relative mt-7 grid gap-3 sm:grid-cols-3">
           {POINTS.map(({ icon: Icon, title, text }) => (
-            <div key={title} className="rounded-xl border border-white/[0.08] bg-white/[0.03] p-3.5">
-              <Icon size={18} className="text-cyan-300" />
-              <div className="mt-2 text-[13.5px] font-semibold text-white">{title}</div>
-              <p className="mt-1 text-[12px] leading-snug text-slate-400">{text}</p>
+            <div key={title} className="rounded-xl border border-fg/[0.08] bg-fg/[0.03] p-3.5">
+              <Icon size={18} className="text-accent" />
+              <div className="mt-2 text-[13.5px] font-semibold text-fg">{title}</div>
+              <p className="mt-1 text-[12px] leading-snug text-fg-subtle">{text}</p>
             </div>
           ))}
         </div>
@@ -46,7 +46,7 @@ export function WelcomeModal() {
             Explore the sandbox <ArrowRight size={16} />
           </Button>
         </div>
-        <p className="relative mt-4 text-center text-[11.5px] text-slate-500">Runs entirely in your browser. Nothing to install, nothing uploaded.</p>
+        <p className="relative mt-4 text-center text-[11.5px] text-fg-subtle">Runs entirely in your browser. Nothing to install, nothing uploaded.</p>
       </div>
     </Modal>
   );

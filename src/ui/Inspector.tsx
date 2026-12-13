@@ -13,14 +13,14 @@ import { useSim } from '../store/simStore';
 import { Sparkline } from './Charts';
 import { KIND_ICONS } from './icons';
 import { ParamControl } from './ParamControl';
-import { Badge, Button, IconButton, Tabs, cx } from './primitives';
+import { Badge, Button, IconButton, Tabs, type Tone, cx } from './primitives';
 
 const GROUP_ORDER: ParamGroup[] = ['Traffic', 'Capacity', 'Scaling', 'Behavior', 'Reliability', 'Cost'];
 
 export function Inspector() {
   const { node, edge } = useSelection();
   return (
-    <aside className="flex h-full w-[320px] shrink-0 flex-col border-l border-white/[0.07] bg-panel/95">
+    <aside className="flex h-full w-[320px] shrink-0 flex-col border-l border-fg/[0.07] bg-panel/95">
       {node ? <NodeInspector key={node.id} node={node} /> : edge ? <EdgeInspector key={edge.id} edge={edge} /> : <Overview />}
     </aside>
   );
@@ -28,9 +28,9 @@ export function Inspector() {
 
 function Section({ title, children, right }: { title: string; children: ReactNode; right?: ReactNode }) {
   return (
-    <section className="border-b border-white/[0.06] px-4 py-3">
+    <section className="border-b border-fg/[0.06] px-4 py-3">
       <div className="mb-1.5 flex items-center justify-between">
-        <h3 className="text-[10.5px] font-semibold uppercase tracking-[0.12em] text-slate-500">{title}</h3>
+        <h3 className="text-[10.5px] font-semibold uppercase tracking-[0.12em] text-fg-subtle">{title}</h3>
         {right}
       </div>
       {children}
@@ -53,17 +53,14 @@ function NodeInspector({ node }: { node: AppNode }) {
 
   return (
     <>
-      <div className="border-b border-white/[0.07] px-4 pb-3 pt-3.5">
+      <div className="border-b border-fg/[0.07] px-4 pb-3 pt-3.5">
         <div className="flex items-center gap-2.5">
-          <div
-            className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border"
-            style={{ color: def.accent, background: `color-mix(in oklab, ${def.accent} 15%, transparent)`, borderColor: `color-mix(in oklab, ${def.accent} 30%, transparent)` }}
-          >
+          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-line bg-fg/[0.05] text-fg-muted">
             <Icon size={20} />
           </div>
           <div className="min-w-0 flex-1">
             <input
-              className="w-full truncate rounded bg-transparent px-1 -mx-1 text-[15px] font-semibold text-white outline-none hover:bg-white/[0.05] focus:bg-white/[0.07] disabled:hover:bg-transparent"
+              className="w-full truncate rounded bg-transparent px-1 -mx-1 text-[15px] font-semibold text-fg outline-none hover:bg-fg/[0.05] focus:bg-fg/[0.07] disabled:hover:bg-transparent"
               value={node.data.label}
               disabled={node.data.locked}
               onChange={(e) => renameNode(node.id, e.target.value)}
@@ -73,7 +70,7 @@ function NodeInspector({ node }: { node: AppNode }) {
               }}
               aria-label="Component name"
             />
-            <div className="flex items-center gap-1.5 text-[11.5px] text-slate-400">
+            <div className="flex items-center gap-1.5 text-[11.5px] text-fg-subtle">
               {def.name}
               {node.data.locked && (
                 <Badge>
@@ -88,7 +85,7 @@ function NodeInspector({ node }: { node: AppNode }) {
               <IconButton label="Duplicate (Ctrl+D)" onClick={() => duplicateSelection()}>
                 <Copy size={15} />
               </IconButton>
-              <IconButton label="Delete (Del)" onClick={() => removeNode(node.id)} className="hover:!text-rose-300">
+              <IconButton label="Delete (Del)" onClick={() => removeNode(node.id)} className="hover:!text-bad">
                 <Trash size={15} />
               </IconButton>
             </div>
@@ -100,7 +97,7 @@ function NodeInspector({ node }: { node: AppNode }) {
           onChange={setTab}
           tabs={[
             { value: 'configure', label: 'Configure' },
-            { value: 'live', label: 'Live', badge: live ? <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" /> : undefined },
+            { value: 'live', label: 'Live', badge: live ? <span className="h-1.5 w-1.5 rounded-full bg-ok" /> : undefined },
             { value: 'learn', label: 'Learn' },
           ]}
         />
@@ -115,12 +112,12 @@ function NodeInspector({ node }: { node: AppNode }) {
 }
 
 function StatusBadge({ status }: { status: string }) {
-  const map: Record<string, [string, string]> = {
-    idle: ['Idle', 'slate'],
-    ok: ['Healthy', 'emerald'],
-    warn: ['Busy', 'amber'],
-    hot: ['Overloaded', 'rose'],
-    down: ['Down', 'rose'],
+  const map: Record<string, [string, Tone]> = {
+    idle: ['Idle', 'neutral'],
+    ok: ['Healthy', 'ok'],
+    warn: ['Busy', 'warn'],
+    hot: ['Overloaded', 'bad'],
+    down: ['Down', 'bad'],
   };
   const [label, tone] = map[status] ?? map.idle;
   return <Badge tone={tone}>{label}</Badge>;
@@ -139,7 +136,7 @@ function NodeConfigure({ node }: { node: AppNode }) {
   return (
     <>
       {node.data.locked && (
-        <div className="mx-4 mt-3 flex gap-2 rounded-lg border border-white/10 bg-white/[0.03] p-2.5 text-[11.5px] text-slate-400">
+        <div className="mx-4 mt-3 flex gap-2 rounded-lg border border-fg/10 bg-fg/[0.03] p-2.5 text-[11.5px] text-fg-subtle">
           <Lock size={14} className="mt-px shrink-0" />
           This component is part of the challenge and cannot be changed. Design around it.
         </div>
@@ -197,7 +194,7 @@ function ChaosPanel({ node }: { node: AppNode }) {
           <HeartPulse size={13} /> Restore
         </Button>
       </div>
-      <p className="mt-2 text-[11px] leading-snug text-slate-500">Chaos applies to the running simulation. Start it with Space and watch the failure spread.</p>
+      <p className="mt-2 text-[11px] leading-snug text-fg-subtle">Chaos applies to the running simulation. Start it with Space and watch the failure spread.</p>
     </Section>
   );
 }
@@ -213,10 +210,10 @@ function NodeLive({ node }: { node: AppNode }) {
 
   if (!live || !stats) {
     return (
-      <div className="p-6 text-center text-sm text-slate-400">
+      <div className="p-6 text-center text-sm text-fg-subtle">
         <p>No data yet.</p>
-        <p className="mt-1 text-slate-500">
-          Press <span className="rounded border border-white/15 px-1 font-mono text-[11px]">Space</span> to start the simulation.
+        <p className="mt-1 text-fg-subtle">
+          Press <span className="rounded border border-fg/15 px-1 font-mono text-[11px]">Space</span> to start the simulation.
         </p>
       </div>
     );
@@ -259,10 +256,10 @@ function NodeLive({ node }: { node: AppNode }) {
           className={cx(
             'flex gap-2 rounded-lg border p-2.5 text-[12px] leading-snug',
             stats.status === 'hot' || stats.status === 'down'
-              ? 'border-rose-400/30 bg-rose-500/10 text-rose-100'
+              ? 'border-bad/30 bg-bad/10 text-bad'
               : stats.status === 'warn'
-                ? 'border-amber-400/30 bg-amber-500/10 text-amber-100'
-                : 'border-white/10 bg-white/[0.03] text-slate-300',
+                ? 'border-warn/30 bg-warn/10 text-warn'
+                : 'border-fg/10 bg-fg/[0.03] text-fg-muted',
           )}
         >
           <Lightbulb size={14} className="mt-px shrink-0 opacity-80" />
@@ -270,11 +267,11 @@ function NodeLive({ node }: { node: AppNode }) {
         </div>
       </div>
       <Section title="Right now">
-        <dl className="divide-y divide-white/[0.05]">
+        <dl className="divide-y divide-fg/[0.05]">
           {rows.map(([k, v, bad]) => (
             <div key={k} className="flex items-center justify-between py-1.5 text-[12px]">
-              <dt className="text-slate-400">{k}</dt>
-              <dd className={cx('font-mono tabular-nums', bad ? 'text-rose-300' : 'text-slate-100')}>{v}</dd>
+              <dt className="text-fg-subtle">{k}</dt>
+              <dd className={cx('font-mono tabular-nums', bad ? 'text-bad' : 'text-fg')}>{v}</dd>
             </div>
           ))}
         </dl>
@@ -282,10 +279,10 @@ function NodeLive({ node }: { node: AppNode }) {
       {hist.length > 1 && (
         <Section title="Last 3 minutes">
           <div className="space-y-3">
-            <Sparkline label={isClient ? 'Requests/s' : 'Arrivals/s'} values={hist.map((h) => h.rps)} color="#38bdf8" format={fmtRate} />
-            {!isClient && <Sparkline label="Utilization" values={hist.map((h) => h.util)} color="#a78bfa" format={(v) => fmtPct(v, 0)} danger={1} />}
-            <Sparkline label="Response time" values={hist.map((h) => h.respMs)} color="#fbbf24" format={fmtMs} />
-            <Sparkline label="Error rate" values={hist.map((h) => h.errRate)} color="#fb7185" format={(v) => fmtPct(v)} />
+            <Sparkline label={isClient ? 'Requests/s' : 'Arrivals/s'} values={hist.map((h) => h.rps)} color="var(--chart-1)" format={fmtRate} />
+            {!isClient && <Sparkline label="Utilization" values={hist.map((h) => h.util)} color="var(--chart-1)" format={(v) => fmtPct(v, 0)} danger={1} />}
+            <Sparkline label="Response time" values={hist.map((h) => h.respMs)} color="var(--chart-1)" format={fmtMs} />
+            <Sparkline label="Error rate" values={hist.map((h) => h.errRate)} color="var(--bad)" format={(v) => fmtPct(v)} />
           </div>
         </Section>
       )}
@@ -297,35 +294,35 @@ function NodeLive({ node }: { node: AppNode }) {
 function NodeLearn({ node }: { node: AppNode }) {
   const def = KINDS[node.data.kind];
   return (
-    <div className="space-y-4 px-4 py-4 text-[12.5px] leading-relaxed text-slate-300">
+    <div className="space-y-4 px-4 py-4 text-[12.5px] leading-relaxed text-fg-muted">
       <div>
-        <div className="mb-1 flex items-center gap-1.5 text-[10.5px] font-semibold uppercase tracking-[0.12em] text-slate-500">
+        <div className="mb-1 flex items-center gap-1.5 text-[10.5px] font-semibold uppercase tracking-[0.12em] text-fg-subtle">
           <BookOpen size={12} /> What it is
         </div>
         <p>{def.docs.what}</p>
-        <p className="mt-1.5 text-[11.5px] text-slate-500">Examples: {def.examples}</p>
+        <p className="mt-1.5 text-[11.5px] text-fg-subtle">Examples: {def.examples}</p>
       </div>
       <div>
-        <div className="mb-1 text-[10.5px] font-semibold uppercase tracking-[0.12em] text-slate-500">Why use it</div>
+        <div className="mb-1 text-[10.5px] font-semibold uppercase tracking-[0.12em] text-fg-subtle">Why use it</div>
         <p>{def.docs.why}</p>
       </div>
       <div>
-        <div className="mb-1 text-[10.5px] font-semibold uppercase tracking-[0.12em] text-slate-500">Numbers to know</div>
+        <div className="mb-1 text-[10.5px] font-semibold uppercase tracking-[0.12em] text-fg-subtle">Numbers to know</div>
         <ul className="space-y-1">
           {def.docs.numbers.map((n) => (
             <li key={n} className="flex gap-2">
-              <span className="mt-[7px] h-1 w-1 shrink-0 rounded-full bg-cyan-400" />
+              <span className="mt-[7px] h-1 w-1 shrink-0 rounded-full bg-accent-solid" />
               <span>{n}</span>
             </li>
           ))}
         </ul>
       </div>
       <div>
-        <div className="mb-1 text-[10.5px] font-semibold uppercase tracking-[0.12em] text-slate-500">Common pitfalls</div>
+        <div className="mb-1 text-[10.5px] font-semibold uppercase tracking-[0.12em] text-fg-subtle">Common pitfalls</div>
         <ul className="space-y-1">
           {def.docs.pitfalls.map((n) => (
             <li key={n} className="flex gap-2">
-              <span className="mt-[7px] h-1 w-1 shrink-0 rounded-full bg-rose-400" />
+              <span className="mt-[7px] h-1 w-1 shrink-0 rounded-full bg-bad" />
               <span>{n}</span>
             </li>
           ))}
@@ -364,19 +361,19 @@ function EdgeInspector({ edge }: { edge: AppEdge }) {
 
   return (
     <>
-      <div className="border-b border-white/[0.07] px-4 pb-3 pt-3.5">
-        <div className="text-[10.5px] font-semibold uppercase tracking-[0.12em] text-slate-500">{fromQueue ? 'Message delivery' : 'Connection'}</div>
+      <div className="border-b border-fg/[0.07] px-4 pb-3 pt-3.5">
+        <div className="text-[10.5px] font-semibold uppercase tracking-[0.12em] text-fg-subtle">{fromQueue ? 'Message delivery' : 'Connection'}</div>
         <div className="mt-1 flex items-center gap-2">
-          <div className="flex min-w-0 flex-1 items-center gap-1.5 text-[14px] font-semibold text-white">
+          <div className="flex min-w-0 flex-1 items-center gap-1.5 text-[14px] font-semibold text-fg">
             <span className="truncate">{src.data.label}</span>
-            <ArrowRight size={14} className="shrink-0 text-slate-500" />
+            <ArrowRight size={14} className="shrink-0 text-fg-subtle" />
             <span className="truncate">{tgt.data.label}</span>
           </div>
-          <IconButton label="Delete connection" onClick={() => remove(edge.id)} className="hover:!text-rose-300">
+          <IconButton label="Delete connection" onClick={() => remove(edge.id)} className="hover:!text-bad">
             <Trash size={15} />
           </IconButton>
         </div>
-        <p className="mt-1 text-[11.5px] leading-snug text-slate-500">
+        <p className="mt-1 text-[11.5px] leading-snug text-fg-subtle">
           {fromQueue
             ? `${tgt.data.label} pulls messages from ${src.data.label} as fast as it can process them.`
             : srcDef.routing === 'fanout'
@@ -417,7 +414,7 @@ function EdgeInspector({ edge }: { edge: AppEdge }) {
             >
               <Scissors size={13} /> {stats?.partitioned ? 'Heal network' : 'Partition network'}
             </Button>
-            <p className="mt-2 text-[11px] leading-snug text-slate-500">
+            <p className="mt-2 text-[11px] leading-snug text-fg-subtle">
               A partition makes calls hang until they time out — usually worse than a clean failure.
             </p>
           </Section>
@@ -429,9 +426,9 @@ function EdgeInspector({ edge }: { edge: AppEdge }) {
 
 function LiveTile({ label, value, warn }: { label: string; value: string; warn?: boolean }) {
   return (
-    <div className="rounded-md border border-white/[0.06] bg-black/20 px-2 py-1.5">
-      <div className="font-sans text-[10px] text-slate-500">{label}</div>
-      <div className={warn ? 'text-amber-300' : 'text-slate-100'}>{value}</div>
+    <div className="rounded-md border border-fg/[0.06] bg-inset px-2 py-1.5">
+      <div className="font-sans text-[10px] text-fg-subtle">{label}</div>
+      <div className={warn ? 'text-warn' : 'text-fg'}>{value}</div>
     </div>
   );
 }
@@ -454,16 +451,16 @@ function SandboxOverview() {
   const bottleneck = useDesign((s) => s.nodes.find((n) => n.id === snapshot?.global.bottleneckId));
   return (
     <div className="min-h-0 flex-1 overflow-y-auto">
-      <div className="border-b border-white/[0.07] px-4 pb-4 pt-3.5">
-        <div className="text-[10.5px] font-semibold uppercase tracking-[0.12em] text-slate-500">Design</div>
+      <div className="border-b border-fg/[0.07] px-4 pb-4 pt-3.5">
+        <div className="text-[10.5px] font-semibold uppercase tracking-[0.12em] text-fg-subtle">Design</div>
         <input
-          className="-mx-1 mt-1 w-full rounded bg-transparent px-1 text-[15px] font-semibold text-white outline-none hover:bg-white/[0.05] focus:bg-white/[0.07]"
+          className="-mx-1 mt-1 w-full rounded bg-transparent px-1 text-[15px] font-semibold text-fg outline-none hover:bg-fg/[0.05] focus:bg-fg/[0.07]"
           value={name}
           onChange={(e) => setName(e.target.value)}
           onKeyDown={(e) => e.stopPropagation()}
           aria-label="Design name"
         />
-        <div className="mt-1 text-[12px] text-slate-500">
+        <div className="mt-1 text-[12px] text-fg-subtle">
           {nodeCount} components · {edgeCount} connections
         </div>
       </div>
@@ -479,7 +476,7 @@ function SandboxOverview() {
         </Section>
       )}
       <Section title="How to play">
-        <ol className="space-y-2.5 text-[12.5px] leading-snug text-slate-300">
+        <ol className="space-y-2.5 text-[12.5px] leading-snug text-fg-muted">
           {[
             ['Build', 'Drag components in and connect them. Click anything to configure it.'],
             ['Run', 'Press Space. Requests flow as particles; red ones are failing.'],
@@ -488,9 +485,9 @@ function SandboxOverview() {
             ['Improve', 'Read the insight on overloaded boxes, check Review, then fix and re-run.'],
           ].map(([t, d], i) => (
             <li key={t} className="flex gap-2.5">
-              <span className="mt-px flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-white/[0.07] font-mono text-[10px] text-slate-300">{i + 1}</span>
+              <span className="mt-px flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-fg/[0.07] font-mono text-[10px] text-fg-muted">{i + 1}</span>
               <span>
-                <span className="font-semibold text-white">{t}.</span> {d}
+                <span className="font-semibold text-fg">{t}.</span> {d}
               </span>
             </li>
           ))}
@@ -503,8 +500,8 @@ function SandboxOverview() {
 function Row({ k, v, bad }: { k: string; v: string; bad?: boolean }) {
   return (
     <div className="flex items-center justify-between">
-      <span className="text-slate-400">{k}</span>
-      <span className={cx('font-mono', bad ? 'text-rose-300' : 'text-slate-100')}>{v}</span>
+      <span className="text-fg-subtle">{k}</span>
+      <span className={cx('font-mono', bad ? 'text-bad' : 'text-fg')}>{v}</span>
     </div>
   );
 }
@@ -515,17 +512,17 @@ function ChallengeOverview() {
   if (!ch) return null;
   return (
     <div className="min-h-0 flex-1 overflow-y-auto">
-      <div className="border-b border-white/[0.07] px-4 pb-4 pt-3.5">
-        <div className="text-[10.5px] font-semibold uppercase tracking-[0.12em] text-slate-500">Challenge · {ch.difficulty}</div>
-        <h2 className="mt-1 text-[16px] font-semibold text-white">{ch.title}</h2>
-        <div className="mt-2 space-y-2 text-[12.5px] leading-relaxed text-slate-300">
+      <div className="border-b border-fg/[0.07] px-4 pb-4 pt-3.5">
+        <div className="text-[10.5px] font-semibold uppercase tracking-[0.12em] text-fg-subtle">Challenge · {ch.difficulty}</div>
+        <h2 className="mt-1 text-[16px] font-semibold text-fg">{ch.title}</h2>
+        <div className="mt-2 space-y-2 text-[12.5px] leading-relaxed text-fg-muted">
           {ch.brief.map((b) => (
             <p key={b}>{b}</p>
           ))}
         </div>
         <div className="mt-3 flex flex-wrap gap-1">
           {ch.concepts.map((c) => (
-            <Badge key={c} tone="violet">
+            <Badge key={c}>
               {c}
             </Badge>
           ))}
@@ -534,8 +531,8 @@ function ChallengeOverview() {
       <Section title={`Hints (${shown}/${ch.hints.length})`}>
         <div className="space-y-2">
           {ch.hints.slice(0, shown).map((h, i) => (
-            <div key={h} className="flex gap-2 rounded-lg border border-amber-400/20 bg-amber-400/[0.06] p-2.5 text-[12px] leading-snug text-amber-50/90">
-              <span className="font-mono text-[10px] text-amber-300">{i + 1}</span>
+            <div key={h} className="flex gap-2 rounded-lg border border-warn/20 bg-warn/[0.06] p-2.5 text-[12px] leading-snug text-warn/90">
+              <span className="font-mono text-[10px] text-warn">{i + 1}</span>
               {h}
             </div>
           ))}
@@ -547,9 +544,9 @@ function ChallengeOverview() {
         </div>
       </Section>
       <Section title="Tips">
-        <p className="text-[12px] leading-snug text-slate-400">
+        <p className="text-[12px] leading-snug text-fg-subtle">
           Hardware numbers are fixed in challenges — win with architecture. Select a component to change its instances, add caches, queues, replicas or
-          timeouts. Then press <span className="font-semibold text-slate-200">Run test</span>.
+          timeouts. Then press <span className="font-semibold text-fg">Run test</span>.
         </p>
       </Section>
     </div>
