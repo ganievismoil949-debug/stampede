@@ -5,13 +5,13 @@
   "description": "Design distributed systems in your browser, then unleash a stampede of traffic and watch what breaks.",
   "type": "module",
   "license": "MIT",
-  "homepage": "https://ismoil.github.io/stampede/",
+  "homepage": "https://ganievismoil949-debug.github.io/stampede-/",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/ismoil/stampede.git"
+    "url": "git+https://github.com/ganievismoil949-debug/stampede-.git"
   },
   "bugs": {
-    "url": "https://github.com/ismoil/stampede/issues"
+    "url": "https://github.com/ganievismoil949-debug/stampede-/issues"
   },
   "keywords": [
     "system-design",
