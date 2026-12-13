@@ -1,0 +1,35 @@
+import {
+  Boxes,
+  Cog,
+  Database,
+  Globe,
+  HardDrive,
+  Layers,
+  type LucideIcon,
+  MemoryStick,
+  Plug,
+  Search,
+  Server,
+  ShieldCheck,
+  Split,
+  Users,
+  Zap,
+} from 'lucide-react';
+import type { ComponentKind } from '../engine/types';
+
+export const KIND_ICONS: Record<ComponentKind, LucideIcon> = {
+  client: Users,
+  cdn: Globe,
+  gateway: ShieldCheck,
+  loadBalancer: Split,
+  service: Server,
+  serverless: Zap,
+  worker: Cog,
+  cache: MemoryStick,
+  sqlDb: Database,
+  nosqlDb: Boxes,
+  objectStore: HardDrive,
+  search: Search,
+  queue: Layers,
+  externalApi: Plug,
+};

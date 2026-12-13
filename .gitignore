@@ -1,0 +1,14 @@
+node_modules
+dist
+coverage
+*.log
+.DS_Store
+.vite
+.env
+.env.*
+!.env.example
+/test-results
+/playwright-report
+
+# Local editor / agent settings
+.claude/
