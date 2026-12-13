@@ -10,9 +10,9 @@ An interactive system design simulator that runs entirely in your browser.<br />
 Drag in load balancers, caches, databases and queues, press play, and watch requests flow,<br />
 queues fill up, latency hockey-stick and failures cascade. Then fix your design and try again.
 
-[**▶ Try it live**](https://ganievismoil949-debug.github.io/stampede-/) &nbsp;·&nbsp; [Challenges](#-challenges) &nbsp;·&nbsp; [How it works](#-how-the-simulation-works) &nbsp;·&nbsp; [Contributing](CONTRIBUTING.md)
+[**▶ Try it live**](https://ganievismoil949-debug.github.io/stampede/) &nbsp;·&nbsp; [Challenges](#-challenges) &nbsp;·&nbsp; [How it works](#-how-the-simulation-works) &nbsp;·&nbsp; [Contributing](CONTRIBUTING.md)
 
-[![CI](https://github.com/ganievismoil949-debug/stampede-/actions/workflows/ci.yml/badge.svg)](https://github.com/ganievismoil949-debug/stampede-/actions/workflows/ci.yml)
+[![CI](https://github.com/ganievismoil949-debug/stampede/actions/workflows/ci.yml/badge.svg)](https://github.com/ganievismoil949-debug/stampede/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-5b5fe6.svg)](LICENSE)
 [![No backend](https://img.shields.io/badge/backend-none%20·%20runs%20in%20your%20browser-5b5fe6.svg)](#-sharing-and-embedding)
 [![PRs welcome](https://img.shields.io/badge/PRs-welcome-5b5fe6.svg)](CONTRIBUTING.md)
@@ -145,8 +145,8 @@ Runs are deterministic: the same design and the same seed always give exactly th
 You need [Node.js](https://nodejs.org/) 20.19+ or 22.12+.
 
 ```bash
-git clone https://github.com/ganievismoil949-debug/stampede-.git
-cd stampede-
+git clone https://github.com/ganievismoil949-debug/stampede.git
+cd stampede
 npm install
 npm run dev
 ```
@@ -172,7 +172,7 @@ The build is a static site with relative paths, so `dist/` works on any static h
 
 ## 🔗 Sharing and embedding
 
-Press **Share** in the top bar. A share link looks like `https://ganievismoil949-debug.github.io/stampede-/#d=…`.
+Press **Share** in the top bar. A share link looks like `https://ganievismoil949-debug.github.io/stampede/#d=…`.
 The design is compressed into the part after `#`, which browsers never send to a server. When a link is
 opened, Stampede validates it and clamps every value to a sane range, so a crafted link cannot break the page.
 
@@ -180,7 +180,7 @@ To embed a live, read-only simulation, copy the snippet from the Share dialog. I
 
 ```html
 <iframe
-  src="https://ganievismoil949-debug.github.io/stampede-/?embed=1#d=…"
+  src="https://ganievismoil949-debug.github.io/stampede/?embed=1#d=…"
   width="100%" height="560" style="border:0;border-radius:12px"
   loading="lazy" title="My design — Stampede"></iframe>
 ```
@@ -231,7 +231,7 @@ Ideas where help is especially welcome:
 - [ ] Touch and small-screen support
 - [ ] Translations
 
-Have an idea or found a bug? [Open an issue](https://github.com/ganievismoil949-debug/stampede-/issues).
+Have an idea or found a bug? [Open an issue](https://github.com/ganievismoil949-debug/stampede/issues).
 
 ## 🤝 Contributing
 
