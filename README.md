@@ -169,6 +169,8 @@ The build is a static site with relative paths, so `dist/` works on any static h
 - **GitHub Pages:** in your repository go to **Settings → Pages** and set **Source** to **GitHub Actions**.
   Every push to `main` then runs the included [deploy workflow](.github/workflows/deploy.yml).
 - **Netlify, Vercel, Cloudflare Pages and others:** build command `npm run build`, output directory `dist`.
+- **Link previews:** the `og:url`, `og:image` and `twitter:image` tags in [`index.html`](index.html) hold this
+  site's full address, because link previews need one. Point them at your own copy.
 
 ## 🔗 Sharing and embedding
 
